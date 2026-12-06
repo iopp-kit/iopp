@@ -1,0 +1,11 @@
+{
+  "last_pushed_payload": {
+    "name": "Acme",
+    "status": "active"
+  },
+  "incoming_payload": {
+    "name": "Acme",
+    "status": "inactive"
+  },
+  "expected_echo": false
+}

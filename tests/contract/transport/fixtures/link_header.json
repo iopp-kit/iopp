@@ -1,0 +1,4 @@
+[
+  {"items": [1, 2], "link": "<https://example.test/items?page=2>; rel=\"next\""},
+  {"items": [3], "link": null}
+]

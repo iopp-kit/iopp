@@ -1,0 +1,21 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/items",
+    "query": {
+      "page": "2"
+    }
+  },
+  "response": {
+    "status": 200,
+    "json": {
+      "items": [
+        {
+          "id": "2"
+        }
+      ],
+      "next_page": null
+    }
+  },
+  "sequence": 2
+}

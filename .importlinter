@@ -1,0 +1,49 @@
+[importlinter]
+root_packages =
+    iopp
+include_external_packages = True
+
+[importlinter:contract:httpx_single_site]
+name = Only iopp.transport.httpx_shim may import httpx2
+type = forbidden
+source_modules =
+    iopp
+forbidden_modules =
+    httpx2
+ignore_imports =
+    iopp.transport.httpx_shim -> httpx2
+
+[importlinter:contract:kit_layers]
+name = Kit layer stack is one-way (blueprint section 3)
+type = layers
+layers =
+    iopp.platform.testing
+    iopp.integration.directions.serve
+    iopp.integration.replication.ports
+    iopp.integration.directions.receive
+    iopp.platform.observability
+    iopp.integration.governance.peers.history
+    iopp.integration.governance.peers.migration
+    iopp.integration.governance.peers.crosswalk
+    iopp.integration.governance.runtime.policy
+    iopp.integration.governance.runtime.lifecycle
+    iopp.integration.replication.state
+    iopp.transport
+    iopp.integration.governance.base.models
+ignore_imports =
+    iopp.transport.client -> iopp.platform.observability.context
+    iopp.transport.client -> iopp.platform.observability.metrics
+    iopp.transport.client -> iopp.platform.observability.tracing
+    iopp.integration.governance.peers.history.context -> iopp.platform.observability.context
+    iopp.integration.replication.state.outbox.relay -> iopp.transport.errors
+    iopp.platform.observability.metrics -> iopp.integration.replication.state.inbox.store
+    iopp.platform.observability.metrics -> iopp.integration.replication.state.inbox.metrics
+    iopp.platform.observability.metrics -> iopp.integration.replication.state.outbox.store
+    iopp.platform.observability.metrics -> iopp.integration.replication.state.outbox.metrics
+    iopp.platform.observability.metrics -> iopp.integration.replication.state.bookmarks.metrics
+    iopp.platform.observability.metrics -> iopp.integration.replication.state.bookmarks.models
+    iopp.integration.directions.receive.channels.gating -> iopp.integration.governance.runtime.lifecycle
+    iopp.integration.directions.serve.gating -> iopp.integration.governance.runtime.lifecycle
+    iopp.integration.directions.serve.gating -> iopp.integration.governance.peers.migration.reads
+    iopp.integration.directions.serve.gating -> iopp.integration.governance.peers.migration.phases
+    iopp.integration.directions.serve.cursors -> iopp.platform.observability.context

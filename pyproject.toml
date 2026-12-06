@@ -1,0 +1,66 @@
+[project]
+name = "iopp"
+version = "0.1.0"
+description = "Integration operator kit (transport, outbox, inbox, bookmarks, provider scaffold)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx2>=2.17,<3",
+    "certifi>=2024.12.14",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "pyyaml>=6.0",
+    "SQLAlchemy>=2.0",
+    "stamina>=25.1.0",
+    "starlette>=0.37",
+    "structlog>=24.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "alembic>=1.14",
+    "anyio>=4.0",
+    "pytest>=8.0",
+    "ruff>=0.8",
+    "import-linter>=2.0",
+]
+scaffold = [
+    "copier>=9.0",
+]
+testing = []
+otel = [
+    "opentelemetry-instrumentation-httpx>=0.52b0",
+]
+
+[project.entry-points.pytest11]
+iopp_testing = "iopp.testing.pytest_plugin"
+
+[project.urls]
+Repository = "https://github.com/iopp-kit/iopp"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/iopp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not sandbox'"
+markers = [
+    "sandbox: live vendor API tests (opt-in only)",
+    "live: live vendor API tests (opt-in only)",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+ignore = ["UP028", "UP046", "UP047"]
+select = ["E", "F", "I", "TID", "UP"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"httpx" = { msg = "Use iopp.transport.httpx_shim instead of httpx." }

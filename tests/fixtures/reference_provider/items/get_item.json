@@ -1,0 +1,16 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v1/items/1"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "x-request-id": "req-reference-1"
+    },
+    "json": {
+      "id": "1",
+      "name": "Sample"
+    }
+  }
+}
