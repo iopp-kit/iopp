@@ -21,3 +21,7 @@ Documentation: **kit tiers** ([docs/kit-layers.md](docs/kit-layers.md)) vs provi
 
 The core outbox, inbox, bookmarks, and transport modules are framework-neutral. Django-specific
 bindings live in the sibling `packages/iopp_django/` package; see [binding.md](../iopp_django/docs/binding.md).
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).
