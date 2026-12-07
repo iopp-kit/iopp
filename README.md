@@ -1,12 +1,19 @@
 # iopp
 
-Python integration operator kit. Install for library development:
+Python integration operator kit. Install with [uv](https://docs.astral.sh/uv/).
 
-From the monorepo root:
+From the [iopp monorepo](https://github.com/iopp-kit/project) root:
 
 ```bash
 uv sync --package iopp --extra dev --extra scaffold
 uv run --package iopp pytest -q
+```
+
+Standalone clone (`iopp-kit/iopp`):
+
+```bash
+uv sync --locked --extra dev --extra scaffold
+uv run pytest -q
 ```
 
 Test layout and pytest function naming: [`tests/README.md`](tests/README.md) (easy-backend `test_<unit>_<condition>_<expected>` rules).
