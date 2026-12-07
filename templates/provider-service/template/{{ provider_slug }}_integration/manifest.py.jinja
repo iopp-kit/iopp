@@ -1,0 +1,34 @@
+"""Provider lifecycle and direction metadata (single source for reviewers)."""
+
+from __future__ import annotations
+
+from iopp.lifecycle import Direction, Lifecycle, ProviderManifest
+
+
+MANIFEST: ProviderManifest = ProviderManifest(
+    provider_name="{{ provider_slug }}",
+    lifecycle=Lifecycle.{{ lifecycle | upper }},
+    directions=frozenset(
+        {
+{% for d in directions %}
+            Direction.{{ d | upper }},
+{% endfor %}
+        }
+    ),
+)
+
+PROVIDER_NAME: str = MANIFEST.provider_name
+LIFECYCLE: Lifecycle = MANIFEST.lifecycle
+DIRECTIONS: frozenset[Direction] = MANIFEST.directions
+
+# Alternate receive mechanisms (webhook HTTP remains under api/inbound/receive/).
+RECEIVE_MECHANISMS: frozenset[str] = frozenset(
+    {
+{% for mechanism in receive_mechanisms %}
+        "{{ mechanism }}",
+{% endfor %}
+    }
+)
+
+# When Direction.SERVE is present, implement provider-initiated reads under api/outbound/serve/
+# using iopp.serve contracts (distinct from api/outbound/push/ outbox delivery).

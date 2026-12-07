@@ -4,7 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from conftest import REPO_ROOT, SCAFFOLD_CLI
+from conftest import KIT_ROOT, SCAFFOLD_CLI
 
 
 def test_migrating_lifecycle_with_migrating_kind_readme_stubs_exist_reports_result(
@@ -24,7 +24,7 @@ def test_migrating_lifecycle_with_migrating_kind_readme_stubs_exist_reports_resu
             str(tmp_path),
         ],
         check=True,
-        cwd=REPO_ROOT,
+        cwd=KIT_ROOT,
     )
     root = tmp_path / "migrating_integration"
     parity = (root / "parity" / "README.md").read_text(encoding="utf-8")
@@ -50,7 +50,7 @@ def test_migrating_lifecycle_with_permanent_kind_omits_readme_stubs_reports_resu
             str(tmp_path),
         ],
         check=True,
-        cwd=REPO_ROOT,
+        cwd=KIT_ROOT,
     )
     root = tmp_path / "permanent_integration"
     assert not (root / "parity").exists()

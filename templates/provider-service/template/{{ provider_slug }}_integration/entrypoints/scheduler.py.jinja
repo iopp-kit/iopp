@@ -1,0 +1,26 @@
+"""Scheduler/cron facades for pull and reconcile jobs."""
+
+from __future__ import annotations
+
+from {{ provider_slug }}_integration.container import Container, build_container
+
+{% if 'pull' in directions %}
+def run_pull_once(*, resource: str, container: Container | None = None) -> str | None:
+    """Incremental pull using bookmark port; host cron invokes via management command."""
+    wired = container or build_container(use_fakes=False)
+    return wired.bookmarks.load_position(resource=resource)
+
+
+def run_reconcile_once(*, container: Container | None = None) -> None:
+    """Optional reconcile hook after pull pages complete."""
+    del container
+{% else %}
+def run_pull_once(*, resource: str, container: Container | None = None) -> str | None:
+    del resource, container
+    raise RuntimeError("pull direction not enabled on provider manifest")
+
+
+def run_reconcile_once(*, container: Container | None = None) -> None:
+    del container
+    raise RuntimeError("pull direction not enabled on provider manifest")
+{% endif %}

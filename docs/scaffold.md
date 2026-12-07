@@ -6,15 +6,13 @@ adapt shared `iopp.history` erasure hooks without importing provider code into t
 
 ## Quick start
 
-From the **iopp monorepo root**:
+From this package root (`iopp-kit/iopp` or `packages/iopp` in the monorepo):
 
 ```bash
-cd packages/iopp
-pip install -e ".[dev,scaffold]"
-cd ../..
+uv sync --extra dev --extra scaffold
 python tools/scaffold_provider.py --name example --lifecycle permanent --directions pull,push
 cd example_integration
-pip install -e ".[dev]"
+uv sync --extra dev
 lint-imports
 pytest -q -m "not sandbox"
 ```

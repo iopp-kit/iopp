@@ -19,7 +19,7 @@ uv run pytest -q
 
 Test layout and pytest function naming: [`tests/README.md`](tests/README.md) (easy-backend `test_<unit>_<condition>_<expected>` rules).
 
-Provider scaffolding lives at the **monorepo root** (`templates/`, `tools/scaffold_provider.py`). See [docs/scaffold.md](docs/scaffold.md).
+Provider scaffolding ships in this package (`templates/`, `tools/scaffold_provider.py`). See [docs/scaffold.md](docs/scaffold.md).
 
 Documentation: **kit tiers** ([docs/kit-layers.md](docs/kit-layers.md)) vs provider **L1–L4 + domain** ([docs/README.md](docs/README.md)). Quick links:
 

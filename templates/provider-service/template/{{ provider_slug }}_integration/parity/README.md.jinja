@@ -1,0 +1,9 @@
+# Parity checks (migrating lifecycle)
+
+Use shared **012** migration kit contracts only — do not copy evaluators into this package.
+
+- [`packages/iopp/docs/migration-cutover.md`](../../../packages/iopp/docs/migration-cutover.md)
+- [`specs/012-migration-parity-cutover/spec.md`](../../../specs/012-migration-parity-cutover/spec.md)
+
+Wire `iopp.migration` parity helpers from the host Django composition root after substituting
+persistence adapters documented in [`packages/iopp/docs/composition-scaffold.md`](../../../packages/iopp/docs/composition-scaffold.md).

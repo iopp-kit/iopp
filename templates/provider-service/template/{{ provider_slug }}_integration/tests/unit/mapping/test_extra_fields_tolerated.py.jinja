@@ -1,0 +1,11 @@
+"""Placeholder: tolerant provider DTO parsing (006)."""
+
+from {{ provider_slug }}_integration.api.client.models.sample_dto import SampleProviderRecord
+
+
+def test_extra_fields_tolerated_with_unknown_json_key_parses() -> None:
+    record = SampleProviderRecord.model_validate(
+        {"id": "1", "name": "Acme", "unexpected_field": 99}
+    )
+    assert record.id == "1"
+    assert record.name == "Acme"

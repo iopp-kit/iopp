@@ -4,7 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from conftest import REPO_ROOT, SCAFFOLD_CLI, install_generated
+from conftest import KIT_ROOT, SCAFFOLD_CLI, install_generated
 
 COMPOSITION_PATHS = [
     "domain/ports.py",
@@ -37,7 +37,7 @@ def test_composition_profile_with_default_flags_paths_exist_reports_result(tmp_p
             str(tmp_path),
         ],
         check=True,
-        cwd=REPO_ROOT,
+        cwd=KIT_ROOT,
     )
     root = tmp_path / "composed_integration"
     for rel in COMPOSITION_PATHS:
@@ -65,7 +65,7 @@ def test_composition_profile_with_fakes_enabled_domain_pytest_passes_reports_res
             str(tmp_path),
         ],
         check=True,
-        cwd=REPO_ROOT,
+        cwd=KIT_ROOT,
     )
     root = tmp_path / "faketest_integration"
     install_generated(root)

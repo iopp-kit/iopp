@@ -1,0 +1,22 @@
+"""Replay recorded interactions with MockTransport (no network)."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from iopp.testing.fixtures import load_fixture_catalog
+from iopp.testing.replay import mock_transport_from_fixtures
+from iopp.transport.httpx_shim import Client
+
+from {{ provider_slug }}_integration.api.client.sample_client import fetch_sample
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "fixtures" / "{{ provider_slug }}"
+
+
+def test_client_replay_with_recorded_fixture_returns_body() -> None:
+    catalog = load_fixture_catalog(FIXTURE_ROOT)
+    transport = mock_transport_from_fixtures(catalog)
+    with Client(transport=transport, base_url="https://api.example.test") as client:
+        body = fetch_sample(client, "https://api.example.test")
+
+    assert body["name"] == "Replay"

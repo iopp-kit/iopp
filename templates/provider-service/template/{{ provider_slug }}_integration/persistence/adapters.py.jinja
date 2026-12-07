@@ -1,0 +1,60 @@
+"""Host-substitution stubs for queue and bookmark ports.
+
+Replace each body in the Django host application with ``iopp_django`` adapters:
+
+- ``InboxPort`` → ``DjangoInboxAdapter`` on your ``AbstractInboxRecord`` subclass
+- ``OutboxPort`` → ``DjangoOutboxAdapter`` on your ``AbstractOutboxRecord`` subclass
+- ``BookmarkStore`` → ``DjangoBookmarkAdapter`` / ``DjangoCrosswalkStore`` patterns per feature **021**
+
+See ``packages/iopp/docs/composition-scaffold.md`` and ``packages/iopp/docs/django-binding.md``.
+"""
+
+from __future__ import annotations
+
+from datetime import datetime
+
+from {{ provider_slug }}_integration.domain.ports import ApplyStore, BookmarkStore, InboxPort, OutboxPort
+
+
+class StubApplyStore(ApplyStore):
+    """Host replaces with ORM-backed apply persistence."""
+
+    def upsert_if_newer(
+        self,
+        *,
+        entity: str,
+        external_id: str,
+        payload: dict[str, object],
+        observed_at: datetime,
+    ) -> bool:
+        raise NotImplementedError("Wire ApplyStore in the host composition root")
+
+
+class StubOutboxPort(OutboxPort):
+    """Host replaces with DjangoOutboxAdapter."""
+
+    def enqueue(
+        self,
+        *,
+        resource: str,
+        payload: dict[str, object],
+        idempotency_key: str,
+    ) -> None:
+        raise NotImplementedError("Wire OutboxPort with DjangoOutboxAdapter in the host app")
+
+
+class StubInboxPort(InboxPort):
+    """Host replaces with DjangoInboxAdapter."""
+
+    def put_if_new(self, *, delivery_id: str, payload: bytes) -> bool:
+        raise NotImplementedError("Wire InboxPort with DjangoInboxAdapter in the host app")
+
+
+class StubBookmarkStore(BookmarkStore):
+    """Host replaces with DjangoBookmarkAdapter."""
+
+    def load_position(self, *, resource: str) -> str | None:
+        raise NotImplementedError("Wire BookmarkStore with DjangoBookmarkAdapter in the host app")
+
+    def advance(self, *, resource: str, position: str) -> None:
+        raise NotImplementedError("Wire BookmarkStore with DjangoBookmarkAdapter in the host app")

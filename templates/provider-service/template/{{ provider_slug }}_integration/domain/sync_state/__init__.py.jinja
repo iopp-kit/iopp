@@ -1,0 +1,5 @@
+"""Sync state for two-way echo suppression."""
+
+from {{ provider_slug }}_integration.domain.sync_state.store import SyncStateEntry, SyncStateStore
+
+__all__ = ["SyncStateEntry", "SyncStateStore"]

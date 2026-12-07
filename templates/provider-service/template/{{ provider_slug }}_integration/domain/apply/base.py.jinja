@@ -1,0 +1,79 @@
+"""Apply inbound records respecting ownership policy."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from {{ provider_slug }}_integration.domain.policy.loader import load_ownership_policy
+from {{ provider_slug }}_integration.domain.policy.models import (
+    Direction,
+    FieldPolicy,
+    ModelPolicy,
+    Owner,
+    OwnershipPolicy,
+)
+
+
+class ApplyResult:
+    """Outcome of applying one inbound entity."""
+
+    def __init__(self, kept_fields: dict[str, Any], dropped_fields: set[str]) -> None:
+        self.kept_fields = kept_fields
+        self.dropped_fields = dropped_fields
+
+
+def apply_inbound(
+    entity: str,
+    payload: dict[str, Any],
+    policy_path: str | None = None,
+) -> ApplyResult:
+    """Drop or escalate non-owned inbound fields per policy."""
+    policy = load_ownership_policy(policy_path)
+    model_policy = policy.models.get(entity, policy.default)
+
+    kept: dict[str, Any] = {}
+    dropped: set[str] = set()
+    for field_name, value in payload.items():
+        field_policy = _resolve_field_policy(policy, entity, model_policy, field_name)
+        if field_policy is None:
+            dropped.add(field_name)
+            continue
+        if field_policy.direction not in {Direction.INBOUND, Direction.BOTH}:
+            dropped.add(field_name)
+            continue
+        if field_policy.owner not in {Owner.THEM, Owner.BOTH}:
+            dropped.add(field_name)
+            continue
+        kept[field_name] = value
+    return ApplyResult(kept_fields=kept, dropped_fields=dropped)
+
+
+def filter_outbound(payload: dict[str, Any], policy: OwnershipPolicy) -> dict[str, Any]:
+    """Omit non-owned fields on outbound push."""
+    model_policy = policy.models.get("sample", policy.default)
+    kept: dict[str, Any] = {}
+    for field_name, value in payload.items():
+        field_policy = _resolve_field_policy(policy, "sample", model_policy, field_name)
+        if field_policy is None:
+            continue
+        if field_policy.direction not in {Direction.OUTBOUND, Direction.BOTH}:
+            continue
+        if field_policy.owner not in {Owner.US, Owner.BOTH}:
+            continue
+        kept[field_name] = value
+    return kept
+
+
+def _resolve_field_policy(
+    policy: OwnershipPolicy,
+    entity: str,
+    model_policy: ModelPolicy,
+    field_name: str,
+) -> FieldPolicy | None:
+    del entity
+    return (
+        model_policy.fields.get(field_name)
+        or policy.default.fields.get(field_name)
+        or model_policy.fields.get("*")
+        or policy.default.fields.get("*")
+    )

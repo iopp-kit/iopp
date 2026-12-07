@@ -1,0 +1,23 @@
+default:
+  ops:
+    - read
+  delete_mode: ignore
+
+models:
+  sample:
+    ops:
+      - read
+      - create
+      - update
+    upsert: false
+    delete_mode: archive
+    fields:
+      name:
+        owner: us
+        direction: out
+      label:
+        owner: them
+        direction: in
+      remote_id:
+        owner: them
+        direction: in

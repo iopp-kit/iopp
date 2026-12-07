@@ -1,0 +1,102 @@
+"""Composition root: wires manifest directions to ports and direction services.
+
+Host applications substitute ``persistence`` adapter bodies; tests call
+``build_container(use_fakes=True)``. Persistence imports stay inside ``build_container``
+so ``entrypoints/`` modules do not transitively depend on ``persistence/``.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from {{ provider_slug }}_integration.domain.ports import (
+    ApplyStore,
+    Clock,
+    CoreGateway,
+{% if 'pull' in directions %}
+    BookmarkStore,
+{% endif %}
+{% if 'push' in directions %}
+    OutboxPort,
+{% endif %}
+{% if 'receive' in directions %}
+    InboxPort,
+{% endif %}
+)
+from {{ provider_slug }}_integration.settings import IntegrationSettings
+
+
+@dataclass(frozen=True)
+class Container:
+    """Wired ports for enabled manifest directions."""
+
+    settings: IntegrationSettings
+    apply_store: ApplyStore
+    clock: Clock
+    core_gateway: CoreGateway
+{% if 'receive' in directions %}
+    inbox: InboxPort
+{% endif %}
+{% if 'push' in directions %}
+    outbox: OutboxPort
+{% endif %}
+{% if 'pull' in directions %}
+    bookmarks: BookmarkStore
+{% endif %}
+
+
+def build_container(*, use_fakes: bool = False) -> Container:
+    """Build a container using fakes (tests) or host stubs (production wiring)."""
+    from {{ provider_slug }}_integration.persistence.adapters import StubApplyStore
+{% if 'pull' in directions %}
+    from {{ provider_slug }}_integration.persistence.adapters import StubBookmarkStore
+{% endif %}
+{% if 'receive' in directions %}
+    from {{ provider_slug }}_integration.persistence.adapters import StubInboxPort
+{% endif %}
+{% if 'push' in directions %}
+    from {{ provider_slug }}_integration.persistence.adapters import StubOutboxPort
+{% endif %}
+    from {{ provider_slug }}_integration.persistence.core_gateway import StubCoreGateway
+    from {{ provider_slug }}_integration.persistence.fakes import build_fake_ports
+
+    settings = IntegrationSettings.for_provider("{{ provider_slug }}")
+    if use_fakes:
+        apply_store, outbox, inbox, bookmarks, clock, core_gateway = build_fake_ports()
+    else:
+        apply_store = StubApplyStore()
+        clock = _UtcClock()
+        core_gateway = StubCoreGateway()
+{% if 'push' in directions %}
+        outbox = StubOutboxPort()
+{% endif %}
+{% if 'receive' in directions %}
+        inbox = StubInboxPort()
+{% endif %}
+{% if 'pull' in directions %}
+        bookmarks = StubBookmarkStore()
+{% endif %}
+
+    kwargs: dict[str, object] = {
+        "settings": settings,
+        "apply_store": apply_store,
+        "clock": clock,
+        "core_gateway": core_gateway,
+    }
+{% if 'receive' in directions %}
+    kwargs["inbox"] = inbox
+{% endif %}
+{% if 'push' in directions %}
+    kwargs["outbox"] = outbox
+{% endif %}
+{% if 'pull' in directions %}
+    kwargs["bookmarks"] = bookmarks
+{% endif %}
+    return Container(**kwargs)
+
+
+class _UtcClock:
+    def now(self):
+        from datetime import datetime, timezone
+
+        return datetime.now(tz=timezone.utc)

@@ -1,0 +1,73 @@
+[project]
+name = "{{ provider_slug }}-integration"
+version = "0.1.0"
+description = "{{ provider_slug }} provider integration service"
+requires-python = ">=3.12"
+dependencies = [
+    "iopp>=0.1",
+    "httpx2>=2.17,<3",
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+    "import-linter>=2.0",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.package-dir]
+"{{ provider_slug }}_integration" = "."
+
+[tool.setuptools]
+include-package-data = true
+packages = [
+    "{{ provider_slug }}_integration",
+    "{{ provider_slug }}_integration.api",
+    "{{ provider_slug }}_integration.api.client",
+    "{{ provider_slug }}_integration.api.client.models",
+    "{{ provider_slug }}_integration.api.mapping",
+    "{{ provider_slug }}_integration.api.inbound",
+{% if 'pull' in directions %}
+    "{{ provider_slug }}_integration.api.inbound.pull",
+{% endif %}
+{% if 'receive' in directions %}
+    "{{ provider_slug }}_integration.api.inbound.receive",
+{% endif %}
+    "{{ provider_slug }}_integration.api.outbound",
+{% if 'push' in directions %}
+    "{{ provider_slug }}_integration.api.outbound.push",
+{% endif %}
+{% if 'serve' in directions %}
+    "{{ provider_slug }}_integration.api.outbound.serve",
+{% endif %}
+    "{{ provider_slug }}_integration.domain",
+    "{{ provider_slug }}_integration.domain.apply",
+    "{{ provider_slug }}_integration.domain.contracts",
+    "{{ provider_slug }}_integration.domain.policy",
+    "{{ provider_slug }}_integration.domain.sync_state",
+{% if composition %}
+    "{{ provider_slug }}_integration.persistence",
+    "{{ provider_slug }}_integration.entrypoints",
+{% endif %}
+]
+
+[tool.setuptools.package-data]
+"{{ provider_slug }}_integration.domain.policy" = ["ownership.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not sandbox'"
+markers = [
+    "sandbox: live vendor API tests (opt-in only)",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+exclude = ["tests"]

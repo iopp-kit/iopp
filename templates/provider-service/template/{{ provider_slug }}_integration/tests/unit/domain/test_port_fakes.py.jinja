@@ -1,0 +1,18 @@
+"""Domain composition tests using in-memory fakes (no Django)."""
+
+from __future__ import annotations
+
+from {{ provider_slug }}_integration.container import build_container
+from {{ provider_slug }}_integration.persistence.fakes import FakeApplyStore
+
+
+def test_port_fakes_with_apply_store_upsert_if_newer_reports_result() -> None:
+    container = build_container(use_fakes=True)
+    assert isinstance(container.apply_store, FakeApplyStore)
+    stored = container.apply_store.upsert_if_newer(
+        entity="contact",
+        external_id="ext-1",
+        payload={"name": "Ada"},
+        observed_at=container.clock.now(),
+    )
+    assert stored is True

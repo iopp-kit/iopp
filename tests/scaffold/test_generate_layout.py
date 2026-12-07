@@ -4,7 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from conftest import install_generated
+from conftest import KIT_ROOT, SCAFFOLD_CLI, install_generated
 
 REQUIRED_WHEN_ALL_DIRECTIONS = [
     "manifest.py",
@@ -73,8 +73,8 @@ def test_generate_layout_with_generated_pytest_offline_reports_result(scaffold_t
 
 
 def test_generate_layout_with_read_only_profile_omits_push_serve(tmp_path: Path) -> None:
-    repo = Path(__file__).resolve().parents[4]
-    cli = repo / "tools" / "scaffold_provider.py"
+    repo = KIT_ROOT
+    cli = SCAFFOLD_CLI
     subprocess.run(
         [
             sys.executable,
@@ -99,8 +99,8 @@ def test_generate_layout_with_read_only_profile_omits_push_serve(tmp_path: Path)
 
 
 def test_generate_layout_without_serve_direction_omits_serve_folder(tmp_path: Path) -> None:
-    repo = Path(__file__).resolve().parents[4]
-    cli = repo / "tools" / "scaffold_provider.py"
+    repo = KIT_ROOT
+    cli = SCAFFOLD_CLI
     subprocess.run(
         [
             sys.executable,
@@ -123,8 +123,8 @@ def test_generate_layout_without_serve_direction_omits_serve_folder(tmp_path: Pa
 
 
 def test_generate_layout_with_parity_direction_reports_manifest_state(tmp_path: Path) -> None:
-    repo = Path(__file__).resolve().parents[4]
-    cli = repo / "tools" / "scaffold_provider.py"
+    repo = KIT_ROOT
+    cli = SCAFFOLD_CLI
     subprocess.run(
         [
             sys.executable,
@@ -154,8 +154,8 @@ def test_generate_layout_without_receive_mechanisms_omits_alternate_folders(
 
 
 def test_generate_layout_with_receive_mechanisms_includes_matching_folders(tmp_path: Path) -> None:
-    repo = Path(__file__).resolve().parents[4]
-    cli = repo / "tools" / "scaffold_provider.py"
+    repo = KIT_ROOT
+    cli = SCAFFOLD_CLI
     subprocess.run(
         [
             sys.executable,

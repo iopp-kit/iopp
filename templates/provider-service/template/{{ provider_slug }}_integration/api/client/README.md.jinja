@@ -1,0 +1,4 @@
+# Client layer
+
+- Generated resource modules: {{ resources | join(", ") }}.
+- Use `iopp.transport` for outbound HTTP; do not import `httpx` or `httpx2` here except via kit.

@@ -1,0 +1,19 @@
+"""Placeholder: unknown provider enum codes map to explicit UNKNOWN (006)."""
+
+from enum import Enum
+
+from iopp.models import map_provider_enum
+
+
+class SampleStatus(str, Enum):
+    ACTIVE = "active"
+    UNKNOWN = "unknown"
+
+
+def test_unknown_enum_maps_to_unknown_with_new_vendor_code_returns_default() -> None:
+    mapped = map_provider_enum(
+        "brand_new_status",
+        {"active": SampleStatus.ACTIVE},
+        default=SampleStatus.UNKNOWN,
+    )
+    assert mapped is SampleStatus.UNKNOWN

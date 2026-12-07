@@ -1,0 +1,7 @@
+from {{ provider_slug }}_integration.api.mapping.sample import map_sample_payload
+from {{ provider_slug }}_integration.domain.contracts.sample import SampleRecord
+
+
+def test_sample_mapper_with_valid_payload_maps_record() -> None:
+    record = map_sample_payload({"id": "1", "name": "Acme", "label": "ext"})
+    assert record == SampleRecord(id="1", name="Acme", owned_label="ext")

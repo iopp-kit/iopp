@@ -4,13 +4,15 @@ import subprocess
 import sys
 from pathlib import Path
 
+from conftest import KIT_ROOT, SCAFFOLD_CLI, VERIFY_MIGRATING_ISOLATION_CLI
+
 
 def test_migrating_contract_with_migrating_kind_reports_deletable_contract(
     tmp_path: Path,
 ) -> None:
-    repo = Path(__file__).resolve().parents[4]
-    cli = repo / "tools" / "scaffold_provider.py"
-    verifier = repo / "tools" / "verify_migrating_isolation.py"
+    cli = SCAFFOLD_CLI
+    verifier = VERIFY_MIGRATING_ISOLATION_CLI
+    repo = KIT_ROOT
     subprocess.run(
         [
             sys.executable,

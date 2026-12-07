@@ -1,0 +1,69 @@
+"""Local ownership policy models (mirror ``iopp.policy.models`` without kit imports).
+
+Provider ``domain/`` stays import-linter isolated from ``iopp``; wire full kit evaluators
+from composition-root adapters when you need phase overrides and conflict outcomes.
+"""
+
+from __future__ import annotations
+
+from enum import StrEnum
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+
+class Owner(StrEnum):
+    US = "us"
+    THEM = "them"
+    BOTH = "both"
+    NONE = "none"
+
+
+class Direction(StrEnum):
+    INBOUND = "in"
+    OUTBOUND = "out"
+    BOTH = "both"
+
+
+class DeleteMode(StrEnum):
+    ARCHIVE = "archive"
+    HARD = "hard"
+    IGNORE = "ignore"
+    TICKET = "ticket"
+
+
+class Operation(StrEnum):
+    READ = "read"
+    CREATE = "create"
+    UPDATE = "update"
+    DELETE = "delete"
+    ARCHIVE = "archive"
+    HARD_DELETE = "hard_delete"
+
+
+class FieldPolicy(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    owner: Owner
+    direction: Direction = Direction.BOTH
+
+
+class ModelPolicy(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    ops: frozenset[Operation] = Field(default_factory=lambda: frozenset({Operation.READ}))
+    upsert: bool = False
+    delete_mode: DeleteMode = DeleteMode.IGNORE
+    fields: dict[str, FieldPolicy] = Field(default_factory=dict)
+
+
+class OwnershipPolicy(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    default: ModelPolicy = Field(default_factory=ModelPolicy)
+    models: dict[str, ModelPolicy] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def validate_models(self) -> OwnershipPolicy:
+        if not self.models and not self.default.fields:
+            return self
+        return self

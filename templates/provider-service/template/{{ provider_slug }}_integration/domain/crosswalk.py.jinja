@@ -1,0 +1,69 @@
+"""ID crosswalk port (resolve, link-created, retire).
+
+Wire a ``CrosswalkStore`` adapter at the composition root; this module stays free
+of kit imports so import-linter can keep ``domain/`` isolated from ``iopp``.
+The outcome models mirror the kit contract locally so provider domain code stays
+typed without importing ``iopp``.
+"""
+
+from __future__ import annotations
+
+from typing import Literal, Protocol
+from uuid import UUID
+
+from pydantic import BaseModel, ConfigDict
+
+
+class Found(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    kind: Literal["found"] = "found"
+    internal_id: UUID
+
+
+class NotFound(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    kind: Literal["not_found"] = "not_found"
+
+
+class PolicyBlocked(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    kind: Literal["policy_blocked"] = "policy_blocked"
+    reason: str
+
+
+ResolutionOutcome = Found | NotFound | PolicyBlocked
+
+
+class CrosswalkPort(Protocol):
+    def resolve_external(
+        self,
+        *,
+        entity: str,
+        scope_key: str,
+        external_id: str,
+        external_id_kind: str = "primary",
+    ) -> ResolutionOutcome:
+        """Resolve an external identifier for apply/pull flows."""
+
+    def link_created(
+        self,
+        *,
+        entity: str,
+        scope_key: str,
+        external_id: str,
+        internal_id: UUID,
+        external_id_kind: str = "primary",
+    ) -> None:
+        """Record a new active mapping after a successful create or deterministic match."""
+
+    def retire(
+        self,
+        *,
+        entity: str,
+        external_id: str,
+        external_id_kind: str = "primary",
+    ) -> None:
+        """Mark a mapping merged or retired without deleting history."""

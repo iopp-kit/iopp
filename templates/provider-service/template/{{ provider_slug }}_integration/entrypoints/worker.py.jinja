@@ -1,0 +1,32 @@
+"""Worker loops: inbox processing, outbox relay, and alternate receive channels."""
+
+from __future__ import annotations
+
+from {{ provider_slug }}_integration.container import Container, build_container
+
+{% if 'receive' in directions %}
+def run_inbox_once(*, container: Container | None = None, limit: int = 50) -> int:
+    """Process durable inbox deliveries (host management command calls this)."""
+    del container, limit
+    return 0
+
+
+{% if 'stream' in receive_mechanisms %}
+# Stream receive (feature **017**): long-running consumers call shared inbox helpers from a worker
+# process — not an HTTP view. Wire stream intake in the host management command and document
+# replay/lease semantics per packages/iopp/docs/receive-channels.md and django-receive-bridges.md
+# (feature **019** keeps HTTP limited to file-drop upload bridge).
+{% endif %}
+{% endif %}
+
+{% if 'push' in directions %}
+def run_outbox_relay_once(*, container: Container | None = None, limit: int = 50) -> int:
+    """Relay enqueued outbox drafts (host hooks PushExecutor here)."""
+    del container, limit
+    return 0
+{% endif %}
+
+
+def bootstrap_worker_container(*, use_fakes: bool = False) -> Container:
+    """Shared factory so entrypoints never import persistence modules directly."""
+    return build_container(use_fakes=use_fakes)

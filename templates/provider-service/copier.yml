@@ -1,0 +1,76 @@
+_min_copier_version: "9.0.0"
+_subdirectory: template
+_templates_suffix: .jinja
+_envops:
+  block_start_string: "{%"
+  block_end_string: "%}"
+  variable_start_string: "{{"
+  variable_end_string: "}}"
+
+provider_slug:
+  type: str
+  help: Short provider identifier (slug), e.g. example
+  validator: |-
+    {% if not provider_slug.replace('_', '').isalnum() %}
+    provider_slug must be alphanumeric (underscores allowed)
+    {% endif %}
+
+lifecycle:
+  type: str
+  help: Provider lifecycle kind
+  choices:
+    - migrating
+    - parallel
+    - permanent
+
+directions:
+  type: yaml
+  help: Enabled integration directions
+  default:
+    - pull
+    - receive
+    - push
+    - serve
+  multiselect: true
+  choices:
+    - pull
+    - receive
+    - push
+    - serve
+    - parity
+
+resources:
+  type: yaml
+  help: Client resource module names to scaffold
+  default:
+    - sample
+  multiselect: true
+
+read_only:
+  type: bool
+  help: Read-only copier profile — forces push and serve out of enabled directions
+  default: false
+
+receive_mechanisms:
+  type: yaml
+  help: Alternate receive mechanisms when Direction.RECEIVE is enabled
+  default: []
+  multiselect: true
+  choices:
+    - file_drop
+    - stream
+
+composition:
+  type: bool
+  help: Emit blueprint §11 ports, persistence, container, entrypoints, and settings
+  default: true
+
+_exclude:
+  - "{% if not composition %}{{ provider_slug }}_integration/domain/ports.py{% endif %}"
+  - "{% if not composition %}{{ provider_slug }}_integration/persistence{% endif %}"
+  - "{% if not composition %}{{ provider_slug }}_integration/container.py{% endif %}"
+  - "{% if not composition %}{{ provider_slug }}_integration/settings.py{% endif %}"
+  - "{% if not composition %}{{ provider_slug }}_integration/entrypoints{% endif %}"
+  - "{% if not composition %}{{ provider_slug }}_integration/tests/unit/domain{% endif %}"
+  - "{% if lifecycle != 'migrating' %}{{ provider_slug }}_integration/parity{% endif %}"
+  - "{% if lifecycle != 'migrating' %}{{ provider_slug }}_integration/migration{% endif %}"

@@ -1,0 +1,13 @@
+"""Sample mapper for scaffold tests."""
+
+from __future__ import annotations
+
+from {{ provider_slug }}_integration.domain.contracts.sample import SampleRecord
+
+
+def map_sample_payload(payload: dict[str, object]) -> SampleRecord:
+    """Map a provider JSON object to an internal contract."""
+    name = payload.get("name")
+    if not isinstance(name, str):
+        raise ValueError("name must be a string")
+    return SampleRecord(id=str(payload.get("id", "")), name=name, owned_label=str(payload.get("label", "")))

@@ -1,0 +1,43 @@
+# {{ provider_slug }} integration
+
+Generated provider service (`api/` + `domain/` split).
+
+## Lifecycle & directions
+
+See `manifest.py`: **{{ lifecycle }}** lifecycle; directions: {{ directions | join(", ") }}.
+
+## Kit mechanisms (do not reimplement here)
+
+- **HTTP transport** — `iopp.transport` (timeouts, retries, single httpx2 import site)
+{% if 'push' in directions %}
+- **Reliable write outbox** — kit outbox feature (at-least-once outbound); do not reuse for polled
+  serve endpoints
+{% else %}
+- **Reliable write outbox** — kit outbox feature (at-least-once outbound)
+{% endif %}
+- **Webhook inbox** — kit inbox feature (idempotent receive)
+{% if receive_mechanisms %}
+- **Alternate receive** — `iopp.receive.channels` for {% if "file_drop" in receive_mechanisms %}file drops (`api/inbound/receive/file_drops/`){% endif %}{% if "file_drop" in receive_mechanisms and "stream" in receive_mechanisms %} and {% endif %}{% if "stream" in receive_mechanisms %}streams (`api/inbound/receive/streams/`){% endif %}; see `packages/iopp/docs/receive-channels.md`
+{% endif %}
+- **Incremental pull bookmarks** — kit bookmark store for pull cursors
+{% if 'serve' in directions %}
+- **Outbound serve** — `iopp.serve` contracts for provider-initiated reads (`api/outbound/serve/`);
+  keep provider-initiated reads separate from push — see `packages/iopp/docs/serve.md`
+{% endif %}
+- **Model history / erasure hooks** — keep provider-specific erasure behavior in
+  `domain/erasure.py`; wire it to `iopp.history` from the composition root
+{% if lifecycle == "migrating" %}
+- **Migration orchestration** — `iopp.migration` (`select_read_route()`, `run_parity()`, `evaluate_cutover()`, `evaluate_rollback()`)
+{% endif %}
+
+Link runbooks from the main `iopp` package docs when operating this integration.
+
+## Development
+
+```bash
+pip install -e ".[dev]"
+lint-imports
+pytest -q -m "not sandbox"
+```
+
+Live vendor tests require `pytest -m sandbox` (opt-in; not default CI).

@@ -1,0 +1,10 @@
+from {{ provider_slug }}_integration.domain.apply.base import apply_inbound
+
+
+def test_ownership_apply_with_non_owned_field_removes_field() -> None:
+    result = apply_inbound(
+        "sample",
+        {"name": "Acme", "label": "provider-only"},
+    )
+    assert result.kept_fields == {"label": "provider-only"}
+    assert "name" in result.dropped_fields

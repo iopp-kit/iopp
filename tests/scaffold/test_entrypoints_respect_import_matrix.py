@@ -5,7 +5,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from conftest import REPO_ROOT, SCAFFOLD_CLI, install_generated
+from conftest import KIT_ROOT, SCAFFOLD_CLI, install_generated
 
 FORBIDDEN_ENTRYPOINT_MODULES = (
     "persistence",
@@ -42,7 +42,7 @@ def test_entrypoints_matrix_with_generated_tree_lint_imports_passes_reports_resu
             str(tmp_path),
         ],
         check=True,
-        cwd=REPO_ROOT,
+        cwd=KIT_ROOT,
     )
     root = tmp_path / "importmatrix_integration"
     for rel in ("entrypoints/api.py", "entrypoints/worker.py", "entrypoints/scheduler.py"):

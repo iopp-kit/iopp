@@ -1,0 +1,69 @@
+"""Coarse persistence and host-service ports for composition wiring.
+
+Substitute in-memory fakes in unit tests; replace stub adapters in the host app per
+packages/iopp/docs/composition-scaffold.md.
+"""
+
+from __future__ import annotations
+
+from datetime import datetime
+from typing import Protocol
+from uuid import UUID
+
+
+class ApplyStore(Protocol):
+    """Domain apply persistence with upsert-if-newer semantics."""
+
+    def upsert_if_newer(
+        self,
+        *,
+        entity: str,
+        external_id: str,
+        payload: dict[str, object],
+        observed_at: datetime,
+    ) -> bool:
+        """Return True when the record was stored or updated."""
+
+
+class OutboxPort(Protocol):
+    """Enqueue outbound push commands."""
+
+    def enqueue(
+        self,
+        *,
+        resource: str,
+        payload: dict[str, object],
+        idempotency_key: str,
+    ) -> None:
+        """Persist a draft outbox command."""
+
+
+class InboxPort(Protocol):
+    """Durable receive intake."""
+
+    def put_if_new(self, *, delivery_id: str, payload: bytes) -> bool:
+        """Return True when the delivery_id was inserted."""
+
+
+class BookmarkStore(Protocol):
+    """Incremental pull checkpoints."""
+
+    def load_position(self, *, resource: str) -> str | None:
+        """Return the saved bookmark position for a resource."""
+
+    def advance(self, *, resource: str, position: str) -> None:
+        """Persist a new bookmark position after a successful pull page."""
+
+
+class Clock(Protocol):
+    """Testable time source."""
+
+    def now(self) -> datetime:
+        """Return the current instant."""
+
+
+class CoreGateway(Protocol):
+    """Host business operations boundary (sole documented import point: core_gateway adapter)."""
+
+    def upsert_contact(self, *, external_id: str, fields: dict[str, object]) -> UUID:
+        """Example host service call — customize for your domain entities."""

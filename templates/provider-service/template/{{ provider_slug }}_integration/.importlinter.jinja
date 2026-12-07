@@ -1,0 +1,150 @@
+[importlinter]
+root_packages =
+    {{ provider_slug }}_integration
+include_external_packages = True
+
+[importlinter:contract:domain_isolated]
+name = Domain must not import api or transport
+type = forbidden
+source_modules =
+    {{ provider_slug }}_integration.domain
+forbidden_modules =
+    {{ provider_slug }}_integration.api
+{% if composition %}
+    {{ provider_slug }}_integration.persistence
+    {{ provider_slug }}_integration.entrypoints
+{% endif %}
+    iopp
+    django
+{% if composition %}
+
+[importlinter:contract:domain_no_api_persistence_entrypoints]
+name = Domain must not import api, persistence, entrypoints, or django
+type = forbidden
+source_modules =
+    {{ provider_slug }}_integration.domain
+forbidden_modules =
+    {{ provider_slug }}_integration.api
+    {{ provider_slug }}_integration.persistence
+    {{ provider_slug }}_integration.entrypoints
+    django
+    iopp_django
+
+[importlinter:contract:persistence_no_entrypoints]
+name = Persistence must not import entrypoints
+type = forbidden
+source_modules =
+    {{ provider_slug }}_integration.persistence
+forbidden_modules =
+    {{ provider_slug }}_integration.entrypoints
+    iopp_django
+
+[importlinter:contract:entrypoints_no_persistence]
+name = Entrypoints must not import persistence
+type = forbidden
+source_modules =
+    {{ provider_slug }}_integration.entrypoints
+forbidden_modules =
+    {{ provider_slug }}_integration.persistence
+    iopp_django
+ignore_imports =
+{% if 'receive' in directions %}
+    {{ provider_slug }}_integration.entrypoints.api -> {{ provider_slug }}_integration.container
+{% endif %}
+    {{ provider_slug }}_integration.entrypoints.worker -> {{ provider_slug }}_integration.container
+    {{ provider_slug }}_integration.entrypoints.scheduler -> {{ provider_slug }}_integration.container
+
+[importlinter:contract:no_iopp_django]
+name = Provider package must not import iopp_django
+type = forbidden
+source_modules =
+    {{ provider_slug }}_integration
+forbidden_modules =
+    iopp_django
+{% endif %}
+
+[importlinter:contract:services_no_dtos]
+name = Inbound/outbound services must not import client DTOs
+type = forbidden
+source_modules =
+    {{ provider_slug }}_integration.api.inbound
+    {{ provider_slug }}_integration.api.outbound
+forbidden_modules =
+    {{ provider_slug }}_integration.api.client.models
+
+{% if 'push' in directions and 'serve' in directions %}
+[importlinter:contract:push_serve_independent]
+name = Push and serve outbound services must not import each other
+type = forbidden
+source_modules =
+    {{ provider_slug }}_integration.api.outbound.push
+forbidden_modules =
+    {{ provider_slug }}_integration.api.outbound.serve
+
+[importlinter:contract:push_serve_independent_reverse]
+name = Serve must not import push
+type = forbidden
+source_modules =
+    {{ provider_slug }}_integration.api.outbound.serve
+forbidden_modules =
+    {{ provider_slug }}_integration.api.outbound.push
+{% endif %}
+
+{% if 'file_drop' in receive_mechanisms %}
+[importlinter:contract:file_drops_isolated]
+name = File-drop receive must not import pull or outbound
+type = forbidden
+source_modules =
+    {{ provider_slug }}_integration.api.inbound.receive.file_drops
+forbidden_modules =
+    {{ provider_slug }}_integration.api.inbound.pull
+    {{ provider_slug }}_integration.api.outbound
+
+{% endif %}
+{% if 'stream' in receive_mechanisms %}
+[importlinter:contract:streams_isolated]
+name = Stream receive must not import pull or outbound
+type = forbidden
+source_modules =
+    {{ provider_slug }}_integration.api.inbound.receive.streams
+forbidden_modules =
+    {{ provider_slug }}_integration.api.inbound.pull
+    {{ provider_slug }}_integration.api.outbound
+
+{% endif %}
+{% if 'pull' in directions and 'receive' in directions %}
+[importlinter:contract:pull_receive_independent]
+name = Pull and receive must not import each other
+type = forbidden
+source_modules =
+    {{ provider_slug }}_integration.api.inbound.pull
+forbidden_modules =
+    {{ provider_slug }}_integration.api.inbound.receive
+
+[importlinter:contract:pull_receive_independent_reverse]
+name = Receive must not import pull
+type = forbidden
+source_modules =
+    {{ provider_slug }}_integration.api.inbound.receive
+forbidden_modules =
+    {{ provider_slug }}_integration.api.inbound.pull
+{% endif %}
+
+[importlinter:contract:httpx_single_site]
+name = Only iopp.transport may import httpx2
+type = forbidden
+source_modules =
+    {{ provider_slug }}_integration
+forbidden_modules =
+    httpx2
+
+{% if lifecycle == "migrating" %}
+[importlinter:contract:migrating_deletable]
+name = Core app must not import migrating provider package
+type = forbidden
+source_modules =
+    app
+    core
+forbidden_modules =
+    {{ provider_slug }}_integration
+{% endif %}

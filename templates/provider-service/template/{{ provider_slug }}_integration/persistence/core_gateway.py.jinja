@@ -1,0 +1,19 @@
+"""Sole documented location for host ``core.services`` (or equivalent) imports.
+
+Unit tests MUST use ``persistence.fakes.FakeCoreGateway`` — do not import host packages here.
+"""
+
+from __future__ import annotations
+
+from uuid import UUID
+
+from {{ provider_slug }}_integration.domain.ports import CoreGateway
+
+
+class StubCoreGateway(CoreGateway):
+    """Host replaces with concrete calls into application business services."""
+
+    def upsert_contact(self, *, external_id: str, fields: dict[str, object]) -> UUID:
+        raise NotImplementedError(
+            "Implement CoreGateway against host core.services in the Django composition root"
+        )

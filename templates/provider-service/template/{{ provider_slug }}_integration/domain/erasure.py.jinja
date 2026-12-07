@@ -1,0 +1,21 @@
+"""Provider-local erasure ports for wiring shared history hooks.
+
+Keep application-specific SQL, ORM, or service calls here. The composition root can adapt these
+ports to ``iopp.history.plan_erasure()`` without creating an import from the shared kit back into
+provider code.
+"""
+
+from __future__ import annotations
+
+from typing import Protocol
+
+
+class SubjectErasurePort(Protocol):
+    def tombstone_payloads(self, *, subject_id: str) -> None:
+        """Tombstone inbox or outbox payload storage for one subject."""
+
+    def redact_history_context(self, *, subject_id: str) -> None:
+        """Rewrite provider-owned context rows that the app keeps outside shared kit tables."""
+
+    def delete_staging_rows(self, *, subject_id: str) -> None:
+        """Delete transient staging rows when policy allows full removal."""

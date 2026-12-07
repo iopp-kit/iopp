@@ -1,0 +1,27 @@
+"""HTTP-adjacent intake functions (host maps to Django views via ``iopp_django``)."""
+
+from __future__ import annotations
+
+{% if 'receive' in directions %}
+from {{ provider_slug }}_integration.container import Container, build_container
+def handle_webhook(*, raw_body: bytes, delivery_id: str, container: Container | None = None) -> bool:
+    """Fast-ack webhook intake: persist via inbox port, process in worker."""
+    wired = container or build_container(use_fakes=False)
+    return wired.inbox.put_if_new(delivery_id=delivery_id, payload=raw_body)
+
+
+{% if 'file_drop' in receive_mechanisms %}
+# Alternate receive (file-drop): build envelopes with iopp.receive_channels file-drop helpers
+# (feature **017**) in the host worker; HTTP upload bridge lives in iopp_django (feature **019**).
+{% endif %}
+{% else %}
+def handle_webhook(*, raw_body: bytes, delivery_id: str, container: object = None) -> bool:
+    """Receive direction not enabled on manifest — enable Direction.RECEIVE to use webhooks."""
+    del raw_body, delivery_id, container
+    raise RuntimeError("receive direction not enabled on provider manifest")
+{% endif %}
+
+{% if 'serve' in directions %}
+# Outbound serve polling is registered from the host app via iopp_django.serve factories
+# (feature **023**). This module documents the boundary only — no HTTP view here.
+{% endif %}

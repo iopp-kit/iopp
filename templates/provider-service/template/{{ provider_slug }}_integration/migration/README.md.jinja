@@ -1,0 +1,10 @@
+# Migration cutover (migrating lifecycle)
+
+Host applications own cutover/rollback orchestration using **012** kit APIs — this README is a
+stub pointer only.
+
+- [`packages/iopp/docs/migration-cutover.md`](../../../packages/iopp/docs/migration-cutover.md)
+- [`specs/012-migration-parity-cutover/quickstart.md`](../../../specs/012-migration-parity-cutover/quickstart.md)
+
+Replace stub persistence adapters, then call typed read-route and cutover evaluators from your
+Django `container.py` wiring per [`packages/iopp/docs/composition-scaffold.md`](../../../packages/iopp/docs/composition-scaffold.md).

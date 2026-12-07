@@ -1,0 +1,43 @@
+# Architecture: {{ provider_slug }}
+
+## Boundaries
+
+Import rules are enforced in `.importlinter` (see kit contract `import-contracts.md`).
+
+| Layer | May import | Must not import |
+| --- | --- | --- |
+| `domain/` | stdlib, pydantic, other `domain.*` | `api.*`, `iopp.transport` |
+| `api/inbound/*`, `api/outbound/*` | `api.client`, `api.mapping`, `domain.apply` | `api.client.models` (use mappers + facades) |
+| `api/mapping/` | `api.client.models`, `domain.contracts` | `domain.apply` (mapping is pure translation) |
+
+- **pull** and **receive** are independent inbound paths; shared persistence goes through `domain/apply/`.
+{% if receive_mechanisms %}
+- **receive** may include webhook HTTP plus optional mechanism subfolders:
+{% if "file_drop" in receive_mechanisms %}
+  - `api/inbound/receive/file_drops/` — batch file intake using `iopp.receive.channels` file-drop contracts
+{% endif %}
+{% if "stream" in receive_mechanisms %}
+  - `api/inbound/receive/streams/` — bus or queue consumers using stream intake envelopes
+{% endif %}
+- Alternate receive folders MUST NOT import `api/inbound/pull/` or `api/outbound/`.
+{% endif %}
+{% if 'push' in directions and 'serve' in directions %}
+- **push** and **serve** are separate outbound paths: push delivers writes via the outbox; serve
+  exposes provider-initiated reads via `iopp.serve` contracts under `api/outbound/serve/`.
+{% elif 'serve' in directions %}
+- **serve** exposes provider-initiated reads via `iopp.serve` contracts under `api/outbound/serve/`.
+{% endif %}
+- Only `iopp.transport` may import `httpx2`; legacy `httpx` is banned.
+- Provider-specific erasure behavior belongs in `domain/erasure.py`; adapt it to `iopp.history`
+  from the composition root instead of importing provider code into shared kit modules.
+{% if lifecycle == "migrating" %}
+- Migrating adapters should call `iopp.migration` for read-route selection, parity evidence, and cutover or rollback gates instead of free-form strings or booleans.
+{% endif %}
+
+## Testing strategy
+
+1. **Mapper unit tests** — largest suite in `tests/unit/mapping/` (pure `api/mapping/` functions, no I/O).
+2. **Client replay tests** — `iopp.testing.mock_transport_from_fixtures` + JSON under `tests/fixtures/<provider>/`.
+3. **Architecture** — `lint-imports` on every change.
+
+Live sandbox tests use pytest marker `sandbox` and are excluded from default CI.

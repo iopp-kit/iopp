@@ -1,0 +1,129 @@
+"""In-memory port implementations for offline domain and composition tests."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from uuid import UUID, uuid4
+
+from {{ provider_slug }}_integration.domain.ports import (
+    ApplyStore,
+    BookmarkStore,
+    Clock,
+    CoreGateway,
+    InboxPort,
+    OutboxPort,
+)
+
+
+@dataclass
+class FakeClock:
+    """Fixed clock for deterministic tests."""
+
+    _instant: datetime = field(default_factory=lambda: datetime(2024, 1, 1, tzinfo=timezone.utc))
+
+    def now(self) -> datetime:
+        return self._instant
+
+    def advance(self, *, seconds: float) -> None:
+        from datetime import timedelta
+
+        self._instant = self._instant + timedelta(seconds=seconds)
+
+
+@dataclass
+class FakeApplyStore:
+    """In-memory ApplyStore."""
+
+    _rows: dict[tuple[str, str], tuple[dict[str, object], datetime]] = field(default_factory=dict)
+
+    def upsert_if_newer(
+        self,
+        *,
+        entity: str,
+        external_id: str,
+        payload: dict[str, object],
+        observed_at: datetime,
+    ) -> bool:
+        key = (entity, external_id)
+        existing = self._rows.get(key)
+        if existing is not None and existing[1] >= observed_at:
+            return False
+        self._rows[key] = (dict(payload), observed_at)
+        return True
+
+
+@dataclass
+class FakeOutboxPort:
+    """In-memory OutboxPort."""
+
+    drafts: list[tuple[str, dict[str, object], str]] = field(default_factory=list)
+
+    def enqueue(
+        self,
+        *,
+        resource: str,
+        payload: dict[str, object],
+        idempotency_key: str,
+    ) -> None:
+        self.drafts.append((resource, dict(payload), idempotency_key))
+
+
+@dataclass
+class FakeInboxPort:
+    """In-memory InboxPort."""
+
+    _seen: set[str] = field(default_factory=set)
+    deliveries: list[tuple[str, bytes]] = field(default_factory=list)
+
+    def put_if_new(self, *, delivery_id: str, payload: bytes) -> bool:
+        if delivery_id in self._seen:
+            return False
+        self._seen.add(delivery_id)
+        self.deliveries.append((delivery_id, payload))
+        return True
+
+
+@dataclass
+class FakeBookmarkStore:
+    """In-memory BookmarkStore."""
+
+    _positions: dict[str, str] = field(default_factory=dict)
+
+    def load_position(self, *, resource: str) -> str | None:
+        return self._positions.get(resource)
+
+    def advance(self, *, resource: str, position: str) -> None:
+        self._positions[resource] = position
+
+
+@dataclass
+class FakeCoreGateway:
+    """In-memory CoreGateway for unit tests."""
+
+    contacts: dict[str, UUID] = field(default_factory=dict)
+
+    def upsert_contact(self, *, external_id: str, fields: dict[str, object]) -> UUID:
+        del fields
+        internal_id = self.contacts.get(external_id, uuid4())
+        self.contacts[external_id] = internal_id
+        return internal_id
+
+
+def build_fake_ports() -> tuple[
+    ApplyStore,
+    OutboxPort,
+    InboxPort,
+    BookmarkStore,
+    Clock,
+    CoreGateway,
+]:
+    """Construct the default in-memory port set for tests."""
+    return (
+        FakeApplyStore(),
+        FakeOutboxPort(),
+        FakeInboxPort(),
+        FakeBookmarkStore(),
+        FakeClock(),
+        FakeCoreGateway(),
+    )
