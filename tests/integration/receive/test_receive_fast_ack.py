@@ -1,19 +1,26 @@
 from __future__ import annotations
 
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 
-from iopp.state.inbox import InboxStore
+from iopp.receive import HmacSignatureVerifier, create_receive_view
+from sqlalchemy.engine import Engine
 from starlette.testclient import TestClient
 
-from iopp.receive import HmacSignatureVerifier, create_receive_view
+from tests.integration.store_factory import inbox_store_for_test
 from tests.unit.receive.signing import sign_webhook
 
 
-def test_receive_fast_ack_with_returns_2xx_and_enqueues_once_returns_value(tmp_path: Path) -> None:
+def test_receive_fast_ack_with_returns_2xx_and_enqueues_once_returns_value(
+    tmp_path: Path,
+    persistence_engine: Callable[[Engine], Engine] | None,
+) -> None:
     dispatched: list[str] = []
-    store = InboxStore.from_url(
-        f"sqlite:///{tmp_path / 'inbox.db'}",
+    store = inbox_store_for_test(
+        tmp_path,
+        "inbox.db",
+        persistence_engine,
         dispatcher=lambda row_id: dispatched.append(row_id),
     )
     app = create_receive_view("example", HmacSignatureVerifier("secret"), store)

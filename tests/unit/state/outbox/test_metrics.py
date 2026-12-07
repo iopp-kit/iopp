@@ -3,6 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from iopp.state.outbox import OutboxDraft, OutboxStore, collect_outbox_metrics
+
 from iopp.transport.errors import IntegrationError, IntegrationErrorKind
 
 

@@ -42,7 +42,7 @@ Parametrized tests must declare `ids=` on `@pytest.mark.parametrize`.
 | **Every pytest session** | [`conftest.py`](conftest.py) `pytest_sessionstart` scans all of `tests/` (override with `--no-naming-guard` for local debugging only). |
 | **Architecture tests** | [`architecture/test_test_function_naming.py`](architecture/test_test_function_naming.py) (parser regression + same scan). |
 | **Import / lint gate** | [`architecture/test_import_contracts.py`](architecture/test_import_contracts.py) runs `scripts/audit_test_function_names.py`. |
-| **CI** | [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) — audit script plus full `pytest -q`. |
+| **CI** | [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) in each package repo; local mirror: [`python tools/ci_local.py`](../../../tools/ci_local.py) / [`compose.test.yml`](../../../compose.test.yml). |
 
 Audit: `python scripts/audit_test_function_names.py tests`.  
 List violations: `python scripts/list_test_naming_violations.py tests`.  

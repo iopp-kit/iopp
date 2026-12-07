@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import pytest
-from iopp.transport.httpx_shim import Response
 
 from iopp.transport import (
     BaseIntegrationSettings,
@@ -11,6 +10,7 @@ from iopp.transport import (
     TransportSettings,
     build_sync_client,
 )
+from iopp.transport.httpx_shim import Response
 
 
 class ClientSettings(BaseIntegrationSettings):

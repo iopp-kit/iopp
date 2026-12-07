@@ -1,13 +1,12 @@
 from __future__ import annotations
 
+from iopp._persistence import utcnow
+from iopp.transport import IntegrationErrorKind
 from iopp.transport.rate_limit import (
     RateLimitBucket,
     local_rate_limited_error,
     provider_rate_limited_error,
 )
-
-from iopp._persistence import utcnow
-from iopp.transport import IntegrationErrorKind
 
 
 def test_rate_limit_with_local_bucket_throttles_when_empty() -> None:

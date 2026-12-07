@@ -1,8 +1,7 @@
 from __future__ import annotations
 
-from iopp.transport.httpx_shim import Response
-
 from iopp.transport import IntegrationErrorKind, classify_response
+from iopp.transport.httpx_shim import Response
 
 
 def test_error_taxonomy_with_mappings_reports_result() -> None:

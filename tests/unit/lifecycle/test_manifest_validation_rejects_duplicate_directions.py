@@ -1,9 +1,8 @@
 from __future__ import annotations
 
 import pytest
-from pydantic import ValidationError
-
 from iopp.lifecycle import ProviderManifest
+from pydantic import ValidationError
 
 
 def test_manifest_validation_with_duplicate_directions_raises_error() -> None:

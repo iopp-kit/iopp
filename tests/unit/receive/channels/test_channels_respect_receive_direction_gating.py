@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from iopp.lifecycle import Direction, Lifecycle, ProviderManifest
 from iopp.lifecycle.switches import LifecycleSwitchSnapshot
 from iopp.receive.channels import (
     FileDropDescriptor,
@@ -12,8 +13,6 @@ from iopp.receive.channels import (
     put_intake_envelope,
 )
 from iopp.state.inbox.store import InboxStore
-
-from iopp.lifecycle import Direction, Lifecycle, ProviderManifest
 
 
 def test_channels_when_receive_disabled_blocks_enqueue(tmp_path: Path) -> None:

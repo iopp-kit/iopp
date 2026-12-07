@@ -1,9 +1,8 @@
 from __future__ import annotations
 
 import pytest
-from pydantic import ValidationError
-
 from iopp.models import DomainModel
+from pydantic import ValidationError
 
 
 class InternalRecord(DomainModel):

@@ -1,17 +1,22 @@
 from __future__ import annotations
 
+from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from iopp.state.inbox import InboxStore
+from iopp.receive import HmacSignatureVerifier, create_receive_view
+from sqlalchemy.engine import Engine
 from starlette.testclient import TestClient
 
-from iopp.receive import HmacSignatureVerifier, create_receive_view
+from tests.integration.store_factory import inbox_store_for_test
 from tests.unit.receive.signing import sign_webhook
 
 
-def test_verify_rejects_with_altered_body_is_rejected_rejects_request(tmp_path: Path) -> None:
-    store = InboxStore.from_url(f"sqlite:///{tmp_path / 'reject.db'}")
+def test_verify_rejects_with_altered_body_is_rejected_rejects_request(
+    tmp_path: Path,
+    persistence_engine: Callable[[Engine], Engine] | None,
+) -> None:
+    store = inbox_store_for_test(tmp_path, "reject.db", persistence_engine)
     app = create_receive_view("example", HmacSignatureVerifier("secret"), store)
 
     original = b'{"event":"created"}'
@@ -35,8 +40,11 @@ def test_verify_rejects_with_altered_body_is_rejected_rejects_request(tmp_path: 
     assert backlog_depth == 0
 
 
-def test_verify_rejects_with_stale_timestamp_is_rejected_rejects_request(tmp_path: Path) -> None:
-    store = InboxStore.from_url(f"sqlite:///{tmp_path / 'stale.db'}")
+def test_verify_rejects_with_stale_timestamp_is_rejected_rejects_request(
+    tmp_path: Path,
+    persistence_engine: Callable[[Engine], Engine] | None,
+) -> None:
+    store = inbox_store_for_test(tmp_path, "stale.db", persistence_engine)
     app = create_receive_view("example", HmacSignatureVerifier("secret"), store)
 
     body = b'{"event":"created"}'

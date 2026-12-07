@@ -1,4 +1,5 @@
 # iopp
+## Inbound & Outbound Pull & Push
 
 Python integration operator kit. Install with [uv](https://docs.astral.sh/uv/).
 

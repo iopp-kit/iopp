@@ -21,6 +21,7 @@ dependencies = [
 dev = [
     "alembic>=1.14",
     "anyio>=4.0",
+    "psycopg[binary]>=3.2",
     "pytest>=8.0",
     "ruff>=0.8",
     "import-linter>=2.0",

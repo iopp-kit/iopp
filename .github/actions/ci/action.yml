@@ -1,0 +1,21 @@
+name: iopp test and lint
+description: Install, lint, and pytest for the iopp library package.
+
+inputs:
+  package-directory:
+    description: Path to the iopp package root (`.` in a standalone clone, `packages/iopp` in the monorepo)
+    required: true
+  uv-package:
+    description: uv workspace package name; omit for a single-package repository
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: CI
+      shell: bash
+      env:
+        PACKAGE_DIRECTORY: ${{ inputs.package-directory }}
+        UV_PACKAGE: ${{ inputs.uv-package }}
+      run: python "${{ github.workspace }}/${{ inputs.package-directory }}/scripts/ci.py"

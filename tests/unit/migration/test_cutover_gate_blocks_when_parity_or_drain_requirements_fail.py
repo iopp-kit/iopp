@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import pytest
-
 from iopp.migration import CutoverSnapshot, GateName, MigrationPhase, ParityResult, evaluate_cutover
 
 

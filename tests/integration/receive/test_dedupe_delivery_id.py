@@ -1,21 +1,27 @@
 from __future__ import annotations
 
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 
-from iopp.state.inbox import InboxProcessingState, InboxStore
+from iopp.receive import HmacSignatureVerifier, create_receive_view
+from iopp.state.inbox import InboxProcessingState
+from sqlalchemy.engine import Engine
 from starlette.testclient import TestClient
 
-from iopp.receive import HmacSignatureVerifier, create_receive_view
+from tests.integration.store_factory import inbox_store_for_test
 from tests.unit.receive.signing import sign_webhook
 
 
 def test_dedupe_delivery_id_with_repeat_delivery_accepts_without_reenqueue(
     tmp_path: Path,
+    persistence_engine: Callable[[Engine], Engine] | None,
 ) -> None:
     dispatched: list[str] = []
-    store = InboxStore.from_url(
-        f"sqlite:///{tmp_path / 'dedupe.db'}",
+    store = inbox_store_for_test(
+        tmp_path,
+        "dedupe.db",
+        persistence_engine,
         dispatcher=lambda row_id: dispatched.append(row_id),
     )
     app = create_receive_view("example", HmacSignatureVerifier("secret"), store)
@@ -42,8 +48,9 @@ def test_dedupe_delivery_id_with_repeat_delivery_accepts_without_reenqueue(
 
 def test_dedupe_delivery_id_when_put_if_new_twice_flags_ignored_duplicate(
     tmp_path: Path,
+    persistence_engine: Callable[[Engine], Engine] | None,
 ) -> None:
-    store = InboxStore.from_url(f"sqlite:///{tmp_path / 'dup.db'}")
+    store = inbox_store_for_test(tmp_path, "dup.db", persistence_engine)
     body = b"{}"
     first = store.put_if_new("example", "delivery-1", body, correlation_id="c1")
     second = store.put_if_new("example", "delivery-1", body, correlation_id="c2")

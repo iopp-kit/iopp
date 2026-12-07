@@ -3,7 +3,6 @@ from __future__ import annotations
 from datetime import timedelta
 
 import pytest
-from iopp.transport.httpx_shim import ReadTimeout, Response
 
 from iopp._persistence import utcnow
 from iopp.transport import (
@@ -14,6 +13,7 @@ from iopp.transport import (
     TransportSettings,
     build_sync_client,
 )
+from iopp.transport.httpx_shim import ReadTimeout, Response
 
 
 class ClientSettings(BaseIntegrationSettings):

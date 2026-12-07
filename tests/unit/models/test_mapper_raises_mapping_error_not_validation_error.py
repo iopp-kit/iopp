@@ -1,9 +1,8 @@
 from __future__ import annotations
 
 import pytest
-from pydantic import ValidationError
-
 from iopp.models import ProviderModel, RequiredFieldMissing
+from pydantic import ValidationError
 
 
 class WireDto(ProviderModel):

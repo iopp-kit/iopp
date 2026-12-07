@@ -3,10 +3,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from iopp.models import ProviderModel
 from iopp.testing.contract_check import validate_fixtures_against_dto
 from pydantic import Field
-
-from iopp.models import ProviderModel
 
 
 class StrictDto(ProviderModel):

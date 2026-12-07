@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 from iopp.testing.fixtures import FixtureCatalog, FixtureRecord
 from iopp.testing.replay import ReplaySession, UnmatchedRequestError
+
 from iopp.transport.httpx_shim import URL, Request
 
 

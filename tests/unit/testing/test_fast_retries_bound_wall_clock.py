@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from iopp.testing.retry import enable_fast_retries
+
 from iopp.transport.errors import IntegrationError, IntegrationErrorKind
 from iopp.transport.retry import RetryPolicy, run_with_retry_sync
 

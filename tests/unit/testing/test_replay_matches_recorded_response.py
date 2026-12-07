@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from iopp.testing import load_fixture_catalog, mock_transport_from_fixtures
+
 from iopp.transport import BaseIntegrationSettings, TransportSettings, build_sync_client
 
 

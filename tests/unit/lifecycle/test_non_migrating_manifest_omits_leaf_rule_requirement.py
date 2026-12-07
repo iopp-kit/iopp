@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import pytest
-
 from iopp.lifecycle import ProviderManifest, lifecycle_contract_input
 
 
