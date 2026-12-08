@@ -18,8 +18,8 @@ from iopp.transport.circuit import CircuitState
 from iopp.transport.errors import (
     IntegrationError,
     IntegrationErrorKind,
-    classify_response,
 )
+from iopp.transport.hooks import classify_response_with_hooks
 from iopp.transport.httpx_shim import (
     URL,
     AsyncClient,
@@ -144,7 +144,27 @@ def _client_default_metadata(
     settings: BaseIntegrationSettings,
 ) -> tuple[dict[str, str], dict[str, str]]:
     headers = {"User-Agent": settings.transport.user_agent}
+    extra = getattr(settings, "extra_headers", None)
+    if isinstance(extra, dict):
+        headers.update({str(k): str(v) for k, v in extra.items()})
     return merge_revision_metadata(settings, headers=headers)
+
+
+def _get_write_gate(settings: BaseIntegrationSettings) -> Any | None:
+    return getattr(settings, "write_gate", None)
+
+
+def _get_route_interval_limiter(settings: BaseIntegrationSettings) -> Any | None:
+    return getattr(settings, "route_interval_limiter", None)
+
+
+def _get_response_classifier(settings: BaseIntegrationSettings) -> Any | None:
+    return getattr(settings, "response_classifier", None)
+
+
+def _api_base_url(settings: BaseIntegrationSettings) -> str:
+    raw = getattr(settings, "api_base_url", "") or ""
+    return str(raw).rstrip("/")
 
 
 def _map_request_error(error: Exception) -> IntegrationError:
@@ -217,8 +237,10 @@ class TransportClient(_BaseTransportRuntime, Client):
         auth: Auth | None = None,
     ) -> None:
         headers, params = _client_default_metadata(settings)
+        base_url = _api_base_url(settings)
         Client.__init__(
             self,
+            base_url=base_url,
             timeout=build_timeout(settings.transport),
             limits=build_limits(settings.transport),
             auth=auth,
@@ -231,9 +253,19 @@ class TransportClient(_BaseTransportRuntime, Client):
         self._lane_semaphore = threading.BoundedSemaphore(settings.transport.max_connections)
 
     def request(self, method: str, url: URL | str, **kwargs: Any) -> Response:
+        is_write = bool(kwargs.pop("integration_is_write", False))
+        route_template = kwargs.pop("integration_route_template", None)
+        write_gate = _get_write_gate(self._settings)
+        if is_write and write_gate is not None:
+            write_gate.refuse_before_send()
+        limiter = _get_route_interval_limiter(self._settings)
+        if limiter is not None and route_template:
+            limiter.wait_or_raise(route_template)
+
         preview_url = _preview_url(url)
         circuit = self._get_circuit(preview_url)
         refreshed = False
+        response_classifier = _get_response_classifier(self._settings)
 
         def send_once() -> Response:
             nonlocal refreshed
@@ -255,7 +287,10 @@ class TransportClient(_BaseTransportRuntime, Client):
                 circuit.record_failure(utcnow())
                 raise mapped_error
 
-            integration_error = classify_response(response)
+            integration_error = classify_response_with_hooks(
+                response,
+                classifier=response_classifier,
+            )
             if integration_error is not None:
                 if integration_error.kind is IntegrationErrorKind.RATE_LIMITED:
                     integration_error = provider_rate_limited_error(integration_error.retry_after_s)
@@ -309,8 +344,10 @@ class TransportAsyncClient(_BaseTransportRuntime, AsyncClient):
         auth: Auth | None = None,
     ) -> None:
         headers, params = _client_default_metadata(settings)
+        base_url = _api_base_url(settings)
         AsyncClient.__init__(
             self,
+            base_url=base_url,
             timeout=build_timeout(settings.transport),
             limits=build_limits(settings.transport),
             auth=auth,
@@ -323,9 +360,19 @@ class TransportAsyncClient(_BaseTransportRuntime, AsyncClient):
         self._lane_semaphore = asyncio.BoundedSemaphore(settings.transport.max_connections)
 
     async def request(self, method: str, url: URL | str, **kwargs: Any) -> Response:
+        is_write = bool(kwargs.pop("integration_is_write", False))
+        route_template = kwargs.pop("integration_route_template", None)
+        write_gate = _get_write_gate(self._settings)
+        if is_write and write_gate is not None:
+            write_gate.refuse_before_send()
+        limiter = _get_route_interval_limiter(self._settings)
+        if limiter is not None and route_template:
+            limiter.wait_or_raise(route_template)
+
         preview_url = _preview_url(url)
         circuit = self._get_circuit(preview_url)
         refreshed = False
+        response_classifier = _get_response_classifier(self._settings)
 
         async def send_once() -> Response:
             nonlocal refreshed
@@ -349,7 +396,10 @@ class TransportAsyncClient(_BaseTransportRuntime, AsyncClient):
                 circuit.record_failure(utcnow())
                 raise mapped_error
 
-            integration_error = classify_response(response)
+            integration_error = classify_response_with_hooks(
+                response,
+                classifier=response_classifier,
+            )
             if integration_error is not None:
                 if integration_error.kind is IntegrationErrorKind.RATE_LIMITED:
                     integration_error = provider_rate_limited_error(integration_error.retry_after_s)

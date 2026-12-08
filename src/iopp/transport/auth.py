@@ -2,8 +2,22 @@ from __future__ import annotations
 
 import asyncio
 import threading
+from collections.abc import Generator
 from dataclasses import dataclass, field
-from typing import Protocol
+from typing import Any, Protocol
+
+from iopp.transport.httpx_shim import Auth, Request
+
+
+@dataclass(frozen=True, slots=True)
+class BearerTokenAuth(Auth):
+    """Static bearer token for provider APIs."""
+
+    token: str
+
+    def auth_flow(self, request: Request) -> Generator[Request, Any, None]:
+        request.headers["Authorization"] = f"Bearer {self.token.strip()}"
+        yield request
 
 
 class RefreshableAuth(Protocol):
