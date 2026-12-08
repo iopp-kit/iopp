@@ -14,6 +14,7 @@ class IntegrationErrorKind(StrEnum):
     VALIDATION = "validation"
     NOT_FOUND = "not_found"
     PERMANENT = "permanent"
+    REFUSED_BEFORE_SEND = "refused_before_send"
 
 
 def _extract_provider_request_id(headers: Headers) -> str | None:
@@ -55,6 +56,21 @@ class IntegrationError(Exception):
 
     def __str__(self) -> str:
         return self.message
+
+
+class WriteRefusedError(IntegrationError):
+    """Outbound write blocked before HTTP send (host policy / constitution)."""
+
+    def __init__(self, message: str = "refused_before_send") -> None:
+        super().__init__(
+            kind=IntegrationErrorKind.REFUSED_BEFORE_SEND,
+            message=message,
+            retryable_override=False,
+        )
+
+
+def refused_before_send_error(message: str = "refused_before_send") -> WriteRefusedError:
+    return WriteRefusedError(message)
 
 
 def classify_response(response: Response) -> IntegrationError | None:
