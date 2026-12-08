@@ -70,3 +70,30 @@ class ReplaySession:
 def mock_transport_from_fixtures(catalog: FixtureCatalog) -> MockTransport:
     session = ReplaySession(catalog=catalog)
     return MockTransport(session.handler)
+
+
+def mock_transport_from_path_map(
+    mapping: dict[str, object],
+    *,
+    loader: object | None = None,
+) -> MockTransport:
+    """Map ``\"METHOD /path\"`` keys to JSON bodies (dict) or file paths (Path/str)."""
+
+    def handler(request: Request) -> Response:
+        key = f"{request.method} {request.url.path}"
+        payload = mapping.get(key)
+        if payload is None:
+            return Response(404, json={"error": "unmapped"})
+        if loader is not None and not isinstance(payload, dict):
+            body = loader(payload)
+        elif isinstance(payload, dict):
+            body = payload
+        else:
+            import json
+            from pathlib import Path
+
+            text = Path(payload).read_text(encoding="utf-8")
+            body = json.loads(text)
+        return Response(200, json=body)
+
+    return MockTransport(handler)

@@ -29,6 +29,7 @@ def _wire(public: str, impl: ModuleType) -> None:
 def install_kit_public_facades() -> None:
     global FACADE_PUBLIC_NAMES
 
+    from iopp.integration import client
     from iopp.integration.directions import receive, serve
     from iopp.integration.governance.base import models
     from iopp.integration.governance.peers import crosswalk, history, migration
@@ -37,6 +38,7 @@ def install_kit_public_facades() -> None:
     from iopp.platform import observability, testing
 
     bindings = (
+        ("client", client),
         ("models", models),
         ("state", state),
         ("lifecycle", lifecycle),

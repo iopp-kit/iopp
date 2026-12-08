@@ -18,12 +18,14 @@ from iopp.transport.errors import (
     classify_response,
     refused_before_send_error,
 )
+from iopp.transport.gates import CallableWriteGate, host_or_disabled_write_gate
 from iopp.transport.hooks import (
     BodySubstringRateLimitClassifier,
     ResponseClassifier,
     WriteGate,
     classify_response_with_hooks,
 )
+from iopp.transport.idempotency import make_idempotency_key
 from iopp.transport.route_interval import RouteIntervalLimiter
 from iopp.transport.httpx_shim import (
     AsyncClient,
@@ -62,12 +64,14 @@ __all__ = [
     "BodySubstringRateLimitClassifier",
     "CircuitPhase",
     "CircuitState",
+    "CallableWriteGate",
     "Client",
     "CursorPaginator",
     "Headers",
     "IntegrationError",
     "IntegrationErrorKind",
     "LinkHeaderPaginator",
+    "make_idempotency_key",
     "MockTransport",
     "OffsetPaginator",
     "PaginatedListConfig",
@@ -93,6 +97,7 @@ __all__ = [
     "classify_response",
     "classify_response_with_hooks",
     "get_mock_transport",
+    "host_or_disabled_write_gate",
     "refused_before_send_error",
     "local_rate_limited_error",
     "provider_rate_limited_error",
