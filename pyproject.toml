@@ -1,7 +1,7 @@
 [project]
 name = "iopp"
 version = "0.1.0"
-description = "Integration operator kit (transport, outbox, inbox, bookmarks, provider scaffold)"
+description = "Inbound | Outbound & Pull | Push — integration kit (transport, outbox, inbox, bookmarks, provider scaffold)"
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.12"

@@ -1,7 +1,6 @@
 # iopp
-## Inbound & Outbound Pull & Push
 
-Python integration operator kit. Install with [uv](https://docs.astral.sh/uv/).
+**I**nbound **|** **O**utbound **&** **P**ull **|** **P**ush — shared Python kit for provider integrations (transport, replication state, direction helpers, scaffold). Start with [docs/purpose.md](docs/purpose.md), then [taxonomy.md](docs/taxonomy.md). Install with [uv](https://docs.astral.sh/uv/).
 
 From the [iopp monorepo](https://github.com/iopp-kit/project) root:
 

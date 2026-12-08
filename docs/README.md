@@ -2,8 +2,11 @@
 
 Operator and adoption docs for **`packages/iopp`** (shared code for transport through governance mechanisms) and how you implement **vendor-specific** **L1–L4** folders under `api/` and `domain/` in a provider package or Django app with **`iopp_django`**.
 
+Read **[purpose.md](purpose.md)** first for why the kit exists, the **IOPP** acronym, and enforced boundaries.
+
 | Path | What it covers |
 | --- | --- |
+| [purpose.md](purpose.md) | Purpose, name, kit vs provider scope, import rules |
 | [glossary.md](glossary.md) | Canonical terms |
 | [kit-layers.md](kit-layers.md) | **Kit** tier directories and import paths (`src/iopp/`) |
 | [taxonomy.md](taxonomy.md) | Directions, errors, kit tier table |

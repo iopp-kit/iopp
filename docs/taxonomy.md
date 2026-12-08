@@ -1,5 +1,7 @@
 # Taxonomy
 
+**iopp** = **I**nbound **|** **O**utbound **&** **P**ull **|** **P**ush: the name is the two axes below (direction × who starts the exchange). **Receive** and **serve** complete the matrix when the provider starts the flow.
+
 How **iopp** and generated provider packages classify structure, flows, and failures. Term definitions: [glossary.md](glossary.md). Adoption docs by layer: [README.md](README.md).
 
 ## Kit modules

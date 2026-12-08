@@ -1,4 +1,4 @@
-"""Integration operator kit."""
+"""Inbound | Outbound & Pull | Push — shared integration kit."""
 
 from iopp._facade import FACADE_PUBLIC_NAMES, install_kit_public_facades
 

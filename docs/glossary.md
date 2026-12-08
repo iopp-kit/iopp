@@ -62,7 +62,7 @@ Kit-wide failure type `IntegrationError` with `IntegrationErrorKind`. Provider c
 
 ## iopp
 
-Python integration operator kit (`import iopp`). Shared mechanisms only; no provider-specific logic.
+**I**nbound **|** **O**utbound **&** **P**ull **|** **P**ush — the shared Python kit (`import iopp`). The acronym names the [direction taxonomy](taxonomy.md) axes: inbound vs outbound, and the we-start flows **pull** and **push**. **Receive** (inbound, they start) and **serve** (outbound, they start) use the same matrix. Kit code is shared mechanisms only; no provider-specific logic.
 
 ## lifecycle
 
