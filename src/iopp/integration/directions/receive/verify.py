@@ -18,6 +18,30 @@ class SignatureVerifier(Protocol):
 
 
 @dataclass(slots=True, frozen=True)
+class SharedSecretVerifier:
+    """Constant-time compare of a header value to a configured secret (no HMAC body)."""
+
+    secret: str
+    header: str = "x-webhook-secret"
+
+    def verify(self, headers: dict[str, str], body: bytes) -> None:
+        del body
+        provided = headers.get(self.header.lower()) or headers.get(self.header)
+        if not self.secret:
+            raise VerificationError("webhook secret not configured", status_code=401)
+        if not provided or not hmac.compare_digest(provided, self.secret):
+            raise VerificationError("webhook unauthorized", status_code=401)
+
+
+def verify_shared_secret(provided: str | None, expected: str) -> None:
+    """Raise :class:`VerificationError` when the shared secret does not match."""
+    if not expected:
+        raise VerificationError("webhook secret not configured", status_code=401)
+    if not provided or not hmac.compare_digest(provided, expected):
+        raise VerificationError("webhook unauthorized", status_code=401)
+
+
+@dataclass(slots=True, frozen=True)
 class HmacSignatureVerifier:
     secret: str
     max_age: timedelta = timedelta(minutes=5)

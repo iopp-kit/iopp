@@ -16,9 +16,19 @@ from iopp.platform.observability.metrics import (
     MetricsRegistry,
     register_standard_metrics,
 )
+from iopp.platform.observability.exchange_log import (
+    ExchangeDirection,
+    ExchangeLogRecord,
+    ExchangeOutcome,
+    build_safe_summary,
+)
 from iopp.platform.observability.redaction import RedactionPolicy
 
 __all__ = [
+    "ExchangeDirection",
+    "ExchangeLogRecord",
+    "ExchangeOutcome",
+    "build_safe_summary",
     "IntegrationMetrics",
     "MetricsRegistry",
     "OperationContext",

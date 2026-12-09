@@ -4,6 +4,10 @@ Generates a `{provider}_integration/` tree with `api/` + `domain/` layout, `mani
 The scaffold also includes a provider-local `domain/erasure.py` stub so app composition roots can
 adapt shared `iopp.history` erasure hooks without importing provider code into the kit.
 
+**Static `iopp.client`:** The kit ships a real `src/iopp/client/` package (re-exporting
+`iopp.integration.client`) so type checkers and `from iopp.client import …` work without relying
+only on runtime facade wiring in `iopp.__init__`.
+
 ## Quick start
 
 From this package root (`iopp-kit/iopp` or `packages/iopp` in the monorepo):
