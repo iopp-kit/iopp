@@ -10,8 +10,8 @@ members = [
     "src/protocols/ntp",
     "src/protocols/alac",
     "src/adapters/wasapi",
-    "src/adapters/ap",
-    "src/adapters/iopp_native",
+    "src/adapters/airplay",
+    "src/adapters/python",
 ]
 
 [workspace.package]
@@ -29,4 +29,4 @@ rtp = { path = "src/protocols/rtp", version = "0.4.0" }
 ntp = { path = "src/protocols/ntp", version = "0.4.0" }
 alac = { path = "src/protocols/alac", version = "0.4.0" }
 wasapi = { path = "src/adapters/wasapi", version = "0.4.0" }
-ap = { path = "src/adapters/ap", version = "0.4.0" }
+airplay = { path = "src/adapters/airplay", version = "0.4.0" }

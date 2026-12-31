@@ -4,7 +4,7 @@ IOPP Rust workspace under **`src/`**:
 
 - **`src/kernel`** — tier-1 `kernel` crate (service · integration · transport)
 - **`src/protocols/*`** — HTTP and flow protocol kits (`http-kit`, `mdns`, `hap`, `rtsp`, `rtp`, `ntp`, `alac`)
-- **`src/adapters/*`** — `wasapi`, AirPlay `ap`, PyO3 **`iopp_native`**
+- **`src/adapters/*`** — `wasapi`, AirPlay **`airplay`**, PyO3 **`python`** (`iopp_py._native`)
 
 Specs, Python kits, and tools live in [iopp-kit/project](https://github.com/iopp-kit/project). Provider integrations are **not** in this repo.
 

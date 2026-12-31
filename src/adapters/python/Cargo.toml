@@ -1,5 +1,5 @@
 [package]
-name = "iopp-native"
+name = "python"
 version = "0.4.0"
 edition = "2021"
 license = "Apache-2.0"

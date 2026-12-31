@@ -12,6 +12,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "airplay"
+version = "0.4.0"
+dependencies = [
+ "alac",
+ "hap",
+ "kernel",
+ "mdns",
+ "ntp",
+ "rtp",
+ "rtsp",
+ "wasapi",
+]
+
+[[package]]
 name = "alac"
 version = "0.4.0"
 dependencies = [
@@ -26,20 +40,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "204ddd8b860c1ff4b89d3cef1d23180caa4d0c34d34c9c2b009bc441ffb94d0f"
 dependencies = [
  "libc",
-]
-
-[[package]]
-name = "ap"
-version = "0.4.0"
-dependencies = [
- "alac",
- "hap",
- "kernel",
- "mdns",
- "ntp",
- "rtp",
- "rtsp",
- "wasapi",
 ]
 
 [[package]]
@@ -688,17 +688,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "iopp-native"
-version = "0.4.0"
-dependencies = [
- "chrono",
- "http-kit",
- "kernel",
- "pyo3",
- "sha2",
-]
-
-[[package]]
 name = "ipnet"
 version = "2.12.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -923,6 +912,17 @@ dependencies = [
  "pyo3-build-config",
  "quote",
  "syn 2.0.119",
+]
+
+[[package]]
+name = "python"
+version = "0.4.0"
+dependencies = [
+ "chrono",
+ "http-kit",
+ "kernel",
+ "pyo3",
+ "sha2",
 ]
 
 [[package]]

@@ -38,4 +38,4 @@ On this path, `focus` is `idle`, `healthy`, `replay_pressure`, or `local_backpre
 
 Host push-in sampling (`PushInPerfSampler`) remains available for receiver products.
 
-AirPlay products import through **`ap`**: `use ap::client::push_out::PushOutPerfSampler`.
+AirPlay products import through **`airplay`**: `use airplay::client::push_out::PushOutPerfSampler`.

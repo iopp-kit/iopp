@@ -1,4 +1,4 @@
-# iopp_native
+# python
 
 PyO3 extension built as **`iopp_py._native`**. Wires Rust [`kernel`](../../kernel/) and [`http`](../../protocols/http/) semantics into Python without a second pure-Python mirror of the service layer.
 

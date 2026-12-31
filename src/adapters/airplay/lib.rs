@@ -34,7 +34,7 @@ mod wire_free {
         for name in FORBIDDEN_DEPS {
             assert!(
                 !manifest.contains(name),
-                "ap Cargo.toml must not list {name}"
+                "airplay Cargo.toml must not list {name}"
             );
         }
     }
@@ -55,7 +55,7 @@ mod wire_free {
             let wire_extern = trimmed.starts_with("extern crate cidermill");
             assert!(
                 !wire_use && !wire_extern,
-                "ap must not import cidermill: {trimmed}"
+                "airplay must not import cidermill: {trimmed}"
             );
         }
     }

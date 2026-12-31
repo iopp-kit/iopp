@@ -1,6 +1,6 @@
 # Flow tuning (from win2ap)
 
-[win2ap](https://github.com/nicolasstelter/win2ap) is the reference AirPlay product. Its constitution splits **contracts** (IOPP kits) from **orchestration** (stash tiers, calibration, health episode names, tray). This note captures what win2ap already tuned and what belongs in `rtp` / `ap` for other flow products.
+[win2ap](https://github.com/nicolasstelter/win2ap) is the reference AirPlay product. Its constitution splits **contracts** (IOPP kits) from **orchestration** (stash tiers, calibration, health episode names, tray). This note captures what win2ap already tuned and what belongs in `rtp` / `airplay` for other flow products.
 
 ## Two clocks
 
@@ -19,7 +19,7 @@ Reset either sampler when the RTP session reconnects (counter decrease re-baseli
 | `network_stats.rs` | 60s sample + stress + diagnostic detail | **`PushOutHealthReporter`** in `perf.rs` |
 | Host push-in loop | Inbound 60s health | **`PushInHealthReporter`** in `perf.rs` |
 | `stream_metrics.rs` | Capture intervals, emit/pull FPS, stash | **`wasapi::CapturePipelineMetrics`** |
-| `health_supervisor.rs` | `DiagnosisClass`, `classify` | **`ap::client::push_out::diagnosis`** |
+| `health_supervisor.rs` | `DiagnosisClass`, `classify` | **`airplay::client::push_out::diagnosis`** |
 | Sender loop `session.rs` | PCM stash, underrun, tier, calibration | **Product** orchestration |
 | `health.rs` | `episode=` vocabulary, tray filter | **Product** |
 | `stability.rs` / settings JSON | Adaptive prebuffer persistence | **Product** |

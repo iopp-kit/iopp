@@ -20,4 +20,4 @@ HAP **security** kit. Contracts and protocol helpers only. Historical spec slug:
 
 SRP, Ed25519, X25519, HKDF, ChaCha, and PairSetup/PairVerify state machines stay in adapters. Mapping for one AirPlay stack: [docs/cidermill-integration.md](docs/cidermill-integration.md).
 
-AirPlay products import through **`ap`**: `use ap::hap::…`.
+AirPlay products import through **`airplay`**: `use airplay::hap::…`.
