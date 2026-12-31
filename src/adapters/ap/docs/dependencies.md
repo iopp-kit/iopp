@@ -38,7 +38,7 @@ Each kit depends on **`kernel`** only (plus any intra-kit modules). **`alac`** a
 
 ## What the crate re-exports
 
-Implementation: [`../src/lib.rs`](../src/lib.rs).
+Implementation: [`../lib.rs`](../lib.rs).
 
 | Import path | Underlying crate |
 | --- | --- |

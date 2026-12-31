@@ -5,6 +5,9 @@ edition = "2021"
 license = "Apache-2.0"
 description = "AirPlay binding package: re-exports flow protocol kits for product composition"
 
+[lib]
+path = "lib.rs"
+
 [dependencies]
 kernel = { workspace = true }
 wasapi = { workspace = true }

@@ -30,7 +30,7 @@ mod wire_free {
 
     #[test]
     fn cargo_manifest_has_no_wire_crates() {
-        let manifest = include_str!("../Cargo.toml");
+        let manifest = include_str!("Cargo.toml");
         for name in FORBIDDEN_DEPS {
             assert!(
                 !manifest.contains(name),

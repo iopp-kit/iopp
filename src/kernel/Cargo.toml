@@ -5,6 +5,9 @@ edition = "2021"
 license = "Apache-2.0"
 description = "IOPP kernel: service, integration, and transport contracts"
 
+[lib]
+path = "lib.rs"
+
 [features]
 default = []
 fusion_compile_time = []

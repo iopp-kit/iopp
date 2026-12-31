@@ -7,6 +7,7 @@ description = "HTTP session transport kit for IOPP integrations"
 
 [lib]
 name = "http"
+path = "lib.rs"
 
 [dependencies]
 kernel = { workspace = true }

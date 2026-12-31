@@ -5,5 +5,8 @@ edition = "2021"
 license = "Apache-2.0"
 description = "RTSP session control contracts"
 
+[lib]
+path = "lib.rs"
+
 [dependencies]
 kernel = { workspace = true }

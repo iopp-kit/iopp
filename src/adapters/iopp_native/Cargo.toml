@@ -8,6 +8,7 @@ description = "PyO3 bindings for IOPP kernel and HTTP kit semantics"
 [lib]
 name = "iopp_native"
 crate-type = ["cdylib"]
+path = "lib.rs"
 
 [dependencies]
 pyo3 = { version = "0.24", features = ["extension-module", "abi3-py312"] }
