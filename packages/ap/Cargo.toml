@@ -1,0 +1,16 @@
+[package]
+name = "ap"
+version = "0.4.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "AirPlay binding package: re-exports flow protocol kits for product composition"
+
+[dependencies]
+kernel = { workspace = true }
+wasapi = { workspace = true }
+alac = { workspace = true }
+hap = { workspace = true }
+mdns = { workspace = true }
+rtsp = { workspace = true }
+rtp = { workspace = true }
+ntp = { workspace = true }

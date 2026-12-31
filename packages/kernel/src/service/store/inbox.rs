@@ -1,0 +1,1 @@
+//! Store facet: inbound content inbox.

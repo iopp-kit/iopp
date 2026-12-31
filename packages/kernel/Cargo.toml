@@ -1,0 +1,21 @@
+[package]
+name = "kernel"
+version = "0.4.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "IOPP kernel: service, integration, and transport contracts"
+
+[features]
+default = []
+fusion_compile_time = []
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+
+[dev-dependencies]
+serde_json = "1"
+
+[[example]]
+name = "contacts_provider_slice"
+path = "examples/contacts_provider_slice.rs"

@@ -1,0 +1,1 @@
+//! Pull initiation: the starter asks for content.

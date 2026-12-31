@@ -1,0 +1,17 @@
+[package]
+name = "iopp-native"
+version = "0.4.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "PyO3 bindings for IOPP kernel and HTTP kit semantics"
+
+[lib]
+name = "iopp_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.24", features = ["extension-module", "abi3-py312"] }
+kernel = { workspace = true }
+http-kit = { workspace = true }
+sha2 = "0.10"
+chrono = { version = "0.4", features = ["serde"] }

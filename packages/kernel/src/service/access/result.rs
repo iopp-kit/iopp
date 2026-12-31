@@ -1,0 +1,1 @@
+//! Parsed establishment result used for renewal.

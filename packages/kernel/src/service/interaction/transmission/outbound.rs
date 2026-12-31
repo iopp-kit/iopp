@@ -1,0 +1,1 @@
+//! Outbound transmission: self → peer.

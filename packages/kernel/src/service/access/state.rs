@@ -1,0 +1,1 @@
+//! Opaque access state persisted between renewals.

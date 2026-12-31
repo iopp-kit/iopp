@@ -1,0 +1,1 @@
+//! Store facet: outbound content outbox.

@@ -1,0 +1,32 @@
+[workspace]
+resolver = "2"
+members = [
+    "packages/iopp_native",
+    "packages/kernel",
+    "packages/http",
+    "packages/mdns",
+    "packages/hap",
+    "packages/rtsp",
+    "packages/rtp",
+    "packages/ntp",
+    "packages/alac",
+    "packages/wasapi",
+    "packages/ap",
+]
+
+[workspace.package]
+version = "0.4.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+kernel = { path = "packages/kernel", version = "0.4.0" }
+http-kit = { path = "packages/http", version = "0.4.0" }
+wasapi = { path = "packages/wasapi", version = "0.4.0" }
+alac = { path = "packages/alac", version = "0.4.0" }
+hap = { path = "packages/hap", version = "0.4.0" }
+mdns = { path = "packages/mdns", version = "0.4.0" }
+rtsp = { path = "packages/rtsp", version = "0.4.0" }
+rtp = { path = "packages/rtp", version = "0.4.0" }
+ntp = { path = "packages/ntp", version = "0.4.0" }
+ap = { path = "packages/ap", version = "0.4.0" }
