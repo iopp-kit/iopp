@@ -48,7 +48,7 @@ RTP health type names (`PushCarriageSampler`, `ReplayCounters`) stay until a fol
 | WASAPI capture telemetry | `wasapi::CapturePipelineMetrics` | `tv_paused`, `network_stress`, calibration persistence |
 | Push-out pipeline class | `client::push_out::{classify, PipelineSnapshot, DiagnosisClass}` | Stash targets, tier policy |
 
-See `packages/rtp/docs/flow-tuning.md` for the full win2ap mapping.
+See [`src/protocols/rtp/docs/flow-tuning.md`](../../../protocols/rtp/docs/flow-tuning.md) for the full win2ap mapping.
 
 **Separation:** kits only do cheap counter/interval work on the stream path; products drain health lines on another thread and own episode names/tray—win2ap separated observability when it was too heavy inside the sender loop.
 

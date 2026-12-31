@@ -1,17 +1,17 @@
 [workspace]
 resolver = "2"
 members = [
-    "packages/iopp_native",
-    "packages/kernel",
-    "packages/http",
-    "packages/mdns",
-    "packages/hap",
-    "packages/rtsp",
-    "packages/rtp",
-    "packages/ntp",
-    "packages/alac",
-    "packages/wasapi",
-    "packages/ap",
+    "src/kernel",
+    "src/protocols/http",
+    "src/protocols/mdns",
+    "src/protocols/hap",
+    "src/protocols/rtsp",
+    "src/protocols/rtp",
+    "src/protocols/ntp",
+    "src/protocols/alac",
+    "src/adapters/wasapi",
+    "src/adapters/ap",
+    "src/adapters/iopp_native",
 ]
 
 [workspace.package]
@@ -20,13 +20,13 @@ edition = "2021"
 license = "Apache-2.0"
 
 [workspace.dependencies]
-kernel = { path = "packages/kernel", version = "0.4.0" }
-http-kit = { path = "packages/http", version = "0.4.0" }
-wasapi = { path = "packages/wasapi", version = "0.4.0" }
-alac = { path = "packages/alac", version = "0.4.0" }
-hap = { path = "packages/hap", version = "0.4.0" }
-mdns = { path = "packages/mdns", version = "0.4.0" }
-rtsp = { path = "packages/rtsp", version = "0.4.0" }
-rtp = { path = "packages/rtp", version = "0.4.0" }
-ntp = { path = "packages/ntp", version = "0.4.0" }
-ap = { path = "packages/ap", version = "0.4.0" }
+kernel = { path = "src/kernel", version = "0.4.0" }
+http-kit = { path = "src/protocols/http", version = "0.4.0" }
+mdns = { path = "src/protocols/mdns", version = "0.4.0" }
+hap = { path = "src/protocols/hap", version = "0.4.0" }
+rtsp = { path = "src/protocols/rtsp", version = "0.4.0" }
+rtp = { path = "src/protocols/rtp", version = "0.4.0" }
+ntp = { path = "src/protocols/ntp", version = "0.4.0" }
+alac = { path = "src/protocols/alac", version = "0.4.0" }
+wasapi = { path = "src/adapters/wasapi", version = "0.4.0" }
+ap = { path = "src/adapters/ap", version = "0.4.0" }

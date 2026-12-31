@@ -1,10 +1,10 @@
 # iopp_native
 
-PyO3 extension built as **`iopp_py._native`**. Wires Rust [`kernel`](../kernel/) and [`http`](../http/) semantics into Python without a second pure-Python mirror of the service layer.
+PyO3 extension built as **`iopp_py._native`**. Wires Rust [`kernel`](../../kernel/) and [`http`](../../protocols/http/) semantics into Python without a second pure-Python mirror of the service layer.
 
 ## Build
 
-From [`packages/iopp_py`](../iopp_py/):
+From **project** [`packages/iopp_py`](https://github.com/iopp-kit/project/tree/main/packages/iopp_py):
 
 ```bash
 uv sync --package iopp_py --extra dev

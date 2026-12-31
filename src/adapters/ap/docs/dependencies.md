@@ -71,8 +71,8 @@ For local monorepo development, patch the stack from the product workspace (exam
 ```toml
 # .cargo/config.toml
 [patch."https://github.com/iopp-kit/project.git"]
-ap = { path = "../../coding/iopp/packages/ap" }
-# … other flow-kit packages if you patch kits directly
+ap = { path = "../../coding/iopp/iopp/src/adapters/ap" }
+# … other flow-kit crates under iopp/src/protocols or iopp/src/adapters if patched directly
 ```
 
 Commit **`Cargo.lock`** so CI can verify every flow-kit crate shares one `source = "git+…#<sha>"` revision.
@@ -92,9 +92,9 @@ Products add **separate** dependencies for wire and platform audio (AirPlay libr
 
 | Kit | Doc |
 | --- | --- |
-| RTP | [`rtp/README.md`](../../rtp/README.md) |
-| HAP | [`hap/README.md`](../../hap/README.md) |
-| RTSP | [`rtsp/README.md`](../../rtsp/README.md) |
+| RTP | [`rtp/README.md`](../../../protocols/rtp/README.md) |
+| HAP | [`hap/README.md`](../../../protocols/hap/README.md) |
+| RTSP | [`rtsp/README.md`](../../../protocols/rtsp/README.md) |
 
 ## Validation
 
