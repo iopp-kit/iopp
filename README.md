@@ -12,4 +12,4 @@ Specs, Python kits, and tools live in [iopp-kit/project](https://github.com/iopp
 cargo test --workspace
 ```
 
-When checked out as a submodule of `project`, this directory is `./iopp`. You can also clone beside `project` and set `IOPP_RUST_ROOT`.
+When checked out as a submodule of `project`, this directory is `./packages/iopp`. You can also clone beside `project` and set `IOPP_RUST_ROOT`.

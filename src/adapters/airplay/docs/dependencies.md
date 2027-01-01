@@ -63,16 +63,16 @@ Binding tests assert that critical contracts are reachable through this surface 
 
 ```toml
 [workspace.dependencies]
-airplay = { git = "https://github.com/iopp-kit/project.git", rev = "<one-sha>" }
+airplay = { git = "https://github.com/iopp-kit/iopp.git", rev = "<one-sha>" }
 ```
 
 For local monorepo development, patch the stack from the product workspace (example paths relative to the product repo):
 
 ```toml
 # .cargo/config.toml
-[patch."https://github.com/iopp-kit/project.git"]
-airplay = { path = "../../coding/iopp/iopp/src/adapters/airplay" }
-# … other flow-kit crates under iopp/src/protocols or iopp/src/adapters if patched directly
+[patch."https://github.com/iopp-kit/iopp.git"]
+airplay = { path = "../../coding/iopp/packages/iopp/src/adapters/airplay" }
+# … other flow-kit crates under packages/iopp/src/protocols or packages/iopp/src/adapters if patched directly
 ```
 
 Commit **`Cargo.lock`** so CI can verify every flow-kit crate shares one `source = "git+…#<sha>"` revision.

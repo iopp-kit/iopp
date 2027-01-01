@@ -10,13 +10,11 @@ AirPlay is a product-family name, not a protocol kit. Classify transfers as **pu
 
 ## Git pin
 
-The flow stack ships from one [iopp monorepo](https://github.com/iopp-kit/project) revision (`protocol-kits` line). **Pin every crate on the same git `rev`**; do not mix SHAs across flow-kit packages.
-
-Current `protocol-kits` pin: **`50de35ae8241bc27933468481037a7344c1ebe1a`** (includes `rtp` framing sampler fix; tag **v0.1.1** is older).
+The flow stack ships from **[iopp-kit/iopp](https://github.com/iopp-kit/iopp)**. **Pin `airplay` on one git `rev`**; transitive flow kits in `Cargo.lock` share that SHA.
 
 ```toml
 [workspace.dependencies]
-airplay = { git = "https://github.com/iopp-kit/project.git", rev = "50de35ae8241bc27933468481037a7344c1ebe1a" }
+airplay = { git = "https://github.com/iopp-kit/iopp.git", rev = "<one-sha>" }
 ```
 
 Transitive flow kits resolve from the same git revision via `Cargo.lock`. Optional `[patch]` entries can override individual packages when developing inside the monorepo — see [docs/dependencies.md](docs/dependencies.md).
